@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="dark">
 <title>Situation Awareness Monitoring</title>
 <style>
-:root{--bg:#070b10;--panel:#0d141b;--panel2:#111b25;--line:#1c2833;--line2:#2a3a48;--tx:#cdd7e0;--dim:#8394a4;--mute:#4d5d6c;--ok:#3fb68b;--warn:#e0a53a;--bad:#ea5a5f;--cy:#5cc8e8;--sea:#05090d;--land:#2a3b4b;
+:root{--bg:#070b10;--panel:#0d141b;--panel2:#111b25;--line:#1c2833;--line2:#2a3a48;--tx:#cdd7e0;--dim:#8394a4;--mute:#4d5d6c;--ok:#3fb68b;--warn:#e0a53a;--bad:#ea5a5f;--cy:#5cc8e8;--cont:#a78bfa;--sea:#05090d;--land:#2a3b4b;
 --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -29,7 +29,8 @@ p{margin:0}
 .wrap{max-width:1360px;margin:0 auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:12px}
 .intro{color:var(--dim);max-width:78ch;font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.mapcol{position:sticky;top:12px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.mapcol{position:static}}
 .col{display:flex;flex-direction:column;gap:12px;min-width:0}
 .panel{background:var(--panel);border:1px solid var(--line);min-width:0}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
@@ -48,14 +49,14 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 .s-ok{border-color:var(--ok)}.s-ok .code{color:var(--ok)}
 .s-warn{border-color:var(--warn)}.s-warn .code{color:var(--warn)}
 .s-bad{border-color:var(--bad)}.s-bad .code{color:var(--bad)}
-.segs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2)}
+.segs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line2)}
 .seg{font:inherit;color:var(--tx);background:var(--panel);border:0;border-radius:0;padding:11px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
 .seg[aria-pressed=true]{background:var(--panel2);box-shadow:inset 0 2px 0 var(--cy)}
 .seg:hover{background:var(--panel2)}
 .seg .lab{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .seg .sub{font-size:12px;color:var(--dim)}
-.seg .big{font:500 20px var(--mono);margin-top:4px;font-variant-numeric:tabular-nums}
-.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}
+.seg .big{font:500 15px var(--mono);letter-spacing:.04em;margin-top:4px;font-variant-numeric:tabular-nums}
+.c-cont{color:var(--cont)}.b-cont{background:var(--cont)}.s-cont{border-color:var(--cont)}.s-cont .code{color:var(--cont)}.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}
 dl.ro{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}
 dl.ro dt,dl.ro dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
 dl.ro dt{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-right:14px}
@@ -70,8 +71,8 @@ dl.ro>*:nth-last-child(-n+2){border-bottom:0}
 .lg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 12px;border-top:1px solid var(--line);font:11.5px var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
 .lg i{display:inline-block;width:16px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
-th{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:bottom}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+th{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-weight:400;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:bottom}
 th:first-child{text-align:left}
 th b{display:block;color:var(--tx);font-weight:600}
 th small{display:block;font:12px var(--sans);letter-spacing:0;text-transform:none;color:var(--dim);margin-top:2px}
@@ -94,7 +95,7 @@ details.d>.in{padding:12px}
 details.d>*:not(summary):not(.in){margin-left:12px;margin-right:12px}
 details.d>p:nth-child(2){margin-top:12px}
 details.d>*:last-child{margin-bottom:12px}
-.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px;background:var(--line)}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line)}
 .cell{font:inherit;color:var(--tx);background:var(--panel);border:0;border-radius:0;padding:9px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;min-width:0}
 .cell:hover{background:var(--panel2)}
 .cell.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--cy)}
@@ -127,22 +128,22 @@ h2.h{font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 </div></section>
 <section id="vd"></section>
 <section class="panel"><div class="ph"><span><span class="n">02</span> &nbsp;Scenario</span></div><div class="segs" id="sc"></div></section>
-<section class="panel"><div class="ph"><span><span class="n">03</span> &nbsp;Readout</span></div><div class="pb"><dl class="ro" id="ro"></dl></div></section>
+<section class="panel" id="mk"></section>
+<section class="panel"><div class="ph"><span><span class="n">04</span> &nbsp;Route detail</span></div><div class="pb"><dl class="ro" id="ro"></dl></div></section>
 </div>
-<div class="col">
-<section class="panel"><div class="ph"><span><span class="n">04</span> &nbsp;Theatre view</span><b id="mt"></b></div>
+<div class="col mapcol">
+<section class="panel"><div class="ph"><span><span class="n">05</span> &nbsp;Theatre view</span><b id="mt"></b></div>
 <svg class="map" id="m" role="img" aria-label="Map of East Asia showing port status, the area ships avoid around Taiwan, and the selected sea route"></svg>
 <div class="lg" id="lg"></div></section>
 </div>
 </div>
 
-<section class="panel tw" id="mk"></section>
-
 <section class="panel"><div class="ph"><span><span class="n">06</span> &nbsp;Port status board</span><b id="bt"></b></div><div class="board" id="bd"></div></section>
 
 <details class="d"><summary>Reading these numbers</summary>
 <p class="note" id="st"></p>
-<p class="note"><b>Readout and scenario cards</b> show only the longer sea route: extra time, plus extra fuel and ship running cost per 40-foot container in US dollars. That is not what you would be charged. The market matrix adds what a real crisis would do to freight rates, insurance and port queues, which is far larger.</p>
+<p class="note"><b>Route detail</b> shows only the longer sea route: extra time, plus extra fuel and ship running cost per 40-foot container in US dollars. That is not what you would be charged. The market matrix adds what a real crisis would do to freight rates, insurance and port queues, which is far larger, so read it first.</p>
+<p class="note"><b>Contested</b> means the port lies inside a zone, or would be inspected in a quarantine, and it is unclear whether ships could call. The route cost is not estimated for those ports.</p>
 <p class="note">In the August 2022 drills, shipbrokers estimated up to three days of delay for ships rerouted around Taiwan, more than the sea-distance figures here.</p>
 </details>
 
@@ -155,11 +156,12 @@ h2.h{font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 <label class="f">Value of goods in the container, $<input type="number" id="gv" min="0" step="1000"><span class="help">Used for war-risk insurance on your goods.</span></label>
 <label class="f">Ship value, $ million<input type="number" id="hv" min="10" max="300" step="5"><span class="help">My assumption for a 6,500 container ship.</span></label>
 </div></div></details>
-<details class="d"><summary>How the two scenarios were chosen</summary>
-<p class="note" style="margin-top:0">Both scenarios assume pressure from China, so ships cannot simply hug Taiwan's east coast. Instead they must keep a set distance from Taiwan. The distances are my judgement, not official figures.</p>
+<details class="d"><summary>How the three scenarios were chosen</summary>
+<p class="note" style="margin-top:0">The two zone scenarios assume pressure from China, so ships cannot simply hug Taiwan's east coast. Instead they must keep a set distance from Taiwan. The distances are my judgement, not official figures.</p>
 <p class="note"><b>Strait closed, 100 nautical miles (185 km).</b> In 2022, missiles fell in the sea east of Taiwan, and <a href="https://maritime-executive.com/article/china-launches-11-ballistic-missiles-into-waters-around-taiwan" target="_blank" rel="noopener noreferrer">Japan's ministry said five landed inside its exclusive economic zone</a>. Shipowners rerouted, and <a href="https://www.taipeitimes.com/News/biz/archives/2022/08/05/2003782973" target="_blank" rel="noopener noreferrer">shipbrokers estimated delays of up to three days</a>. I assume owners would stay well outside the danger areas, about four times Taiwan's 24 nm contiguous zone.</p>
 <p class="note"><b>Wide exclusion, 200 nautical miles (370 km).</b> This is the edge of Taiwan's exclusive economic zone, used as a stress test for a blockade-style event. The December 2025 "Justice Mission" drills <a href="https://www.shipuniverse.com/news/taiwan-strait-risk-spike-as-chinas-justice-mission-2025-drills-rehearse-a-port-squeeze/" target="_blank" rel="noopener noreferrer">rehearsed a port squeeze</a>.</p>
-<p class="note"><b>How routes are found.</b> A grid of sea cells 0.1 degrees wide (about 6 nm) around Asia, with land from Natural Earth coastlines. The shortest sea path is found for each port while avoiding the zone around Taiwan, using Taiwan's real outline. The leg from Singapore to Europe uses the open searoute network via Suez; a Cape of Good Hope routing would add the same Taiwan detour. Mainland Chinese ports inside a zone may leave through it, but if no way out remains, the page says shipping is probably not possible. Taiwan's own ports are treated as unusable inside either zone.</p>
+<p class="note"><b>Quarantine (S3).</b> Coast guard inspections of ships to and from Taiwan, as a step short of a blockade. No lane is closed, so sea routes do not change. Taiwan's ports are shown as contested and every other route as open, with the market effects applied as in the other scenarios. I know of no precedent for this, so it is my judgement.</p>
+<p class="note"><b>How routes are found.</b> A grid of sea cells 0.1 degrees wide (about 6 nm) around Asia, with land from Natural Earth coastlines. The shortest sea path is found for each port while avoiding the zone around Taiwan, using Taiwan's real outline. The leg from Singapore to Europe uses the open searoute network via Suez; a Cape of Good Hope routing would add the same Taiwan detour. Taiwan's own ports are treated as unusable inside either zone. A mainland Chinese port with no way out of a zone is shown as contested, not blocked: a zone declared by China would not necessarily close China's own ports, but owners and insurers might still avoid it, so no route cost is estimated for it.</p>
 <p class="note">As a spot check, Shanghai to Le Havre comes out at about 10,240 nm, close to the roughly 10,500 nm I recall from memory, which I have not verified against a source.</p>
 </details>
 <details class="d"><summary>How the market effects were estimated, and sources</summary>
@@ -186,7 +188,8 @@ h2.h{font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color
 const $=i=>document.getElementById(i);
 const DEF={o:'shanghai',d:'lehavre',sc:'s100',sp:17,fu:807,ch:58050,ld:5500,gv:50000,hv:90,rate:0};
 const st={...DEF};
-const SCN={s100:{k:'S1',t:'Strait closed',s:'Ships keep 100 nm (185 km) from Taiwan',n:'100 NM'},s200:{k:'S2',t:'Wide exclusion',s:'Ships keep 200 nm (370 km) from Taiwan',n:'200 NM'}};
+const KEYS=['s100','s200','q'];
+const SCN={s100:{k:'S1',t:'Strait closed',s:'Ships keep 100 nm (185 km) from Taiwan',n:'100 NM'},s200:{k:'S2',t:'Wide exclusion',s:'Ships keep 200 nm (370 km) from Taiwan',n:'200 NM'},q:{k:'S3',t:'Quarantine',s:'Inspections of ships to and from Taiwan, no lane closed',n:'INSPECTION'}};
 const LV=[{k:'L1',t:'Low',s:'Short, drill-like disruption',m:1.25,aw:0.001,cg:0.0002,q:1},{k:'L2',t:'Medium',s:'Like the Red Sea diversion, early 2024',m:2.2,aw:0.005,cg:0.002,q:3},{k:'L3',t:'Large',s:'Like the 2021 shortage, with a war-risk market',m:3.5,aw:0.03,cg:0.01,q:7}];
 let D=null;
 const rad=Math.PI/180,my=l=>Math.log(Math.tan(Math.PI/4+l*rad/2));
@@ -195,11 +198,12 @@ const hrs=d=>Math.round(d*24);
 const dur=d=>{const h=hrs(d);return h<24?Math.max(1,h)+' hours':d.toFixed(1)+' days'};
 const sh=d=>{const h=hrs(d);return h<24?'+'+Math.max(1,h)+' H':'+'+d.toFixed(1)+' D'};
 const org=()=>D.origins.find(o=>o.id===st.o),dst=()=>D.dests.find(d=>d.id===st.d);
-const stt=r=>r.k==='cut'?{c:'bad',t:'BLOCKED'}:r.k==='same'?{c:'ok',t:'OPEN'}:{c:'warn',t:'DELAYED'};
+const stt=r=>r.k==='cut'?{c:'bad',t:'BLOCKED'}:r.k==='same'?{c:'ok',t:'OPEN'}:r.k==='contested'?{c:'cont',t:'CONTESTED'}:{c:'warn',t:'DELAYED'};
 function calc(o,sk){
+if(sk==='q')return o.taiwan?{k:'contested'}:{k:'same'};
 if(o.kind==='d')return{k:'same'};
 const n=o.s.normal.nm,s=o.s[sk];
-if(!s)return{k:'cut'};
+if(!s)return o.taiwan?{k:'cut'}:{k:'contested'};
 const x=s.nm-n;if(x<5)return{k:'same'};
 const days=x/(st.sp*24),burn=150*Math.pow(st.sp/21,3),cost=days*(burn*st.fu+st.ch);
 return{k:'extra',x,days,c40:2*cost/st.ld};
@@ -208,63 +212,73 @@ function totalNm(o,d){return o.kind==='d'?D.direct[o.id][d.id]:o.s.normal.nm+d.h
 const baseRate=()=>st.rate>0?st.rate:(st.d==='fos'?5577:3994);
 function market(o,sk,lv){
 const r=calc(o,sk);if(r.k==='cut')return null;
-const ex=r.k==='extra',h=ex?1:0.5;
-const detour=ex?r.c40:0,freight=baseRate()*(lv.m-1)*h,ship=ex?st.hv*1e6*lv.aw/st.ld*2:0,cargo=ex?st.gv*lv.cg:0;
+const ex=r.k==='extra',hit=ex||r.k==='contested',h=hit?1:0.5;
+const detour=ex?r.c40:0,freight=baseRate()*(lv.m-1)*h,ship=hit?st.hv*1e6*lv.aw/st.ld*2:0,cargo=hit?st.gv*lv.cg:0;
 const qd=lv.q*h,queue=qd*(2*(st.ch+9*st.fu)/st.ld+75),total=detour+freight+ship+cargo+queue;
 return{detour,freight,ship,cargo,queue,total,days:(ex?r.days:0)+qd,pct:total/baseRate()*100};
 }
+function cText(sk){return sk==='q'?'Ships to and from this port could be stopped for inspection':'Port lies inside the zone. Whether ships can call depends on who declares it'}
 function render(){
-const o=org(),d=dst(),R={s100:calc(o,'s100'),s200:calc(o,'s200')},list=[R.s100,R.s200];
-const cuts=list.filter(r=>r.k==='cut').length,ext=list.filter(r=>r.k==='extra');
+const o=org(),d=dst(),R={};KEYS.forEach(k=>R[k]=calc(o,k));
+const zl=[R.s100,R.s200];
+const cuts=zl.filter(r=>r.k==='cut').length,ext=zl.filter(r=>r.k==='extra'),ct=['s100','s200'].filter(k=>R[k].k==='contested');
 let cls,head,body;
-if(cuts===2){cls='bad';head='Exposed · shipping probably not possible';body=o.taiwan?'Taiwan\u2019s ports would lie inside the area ships avoid, so goods from '+o.name+' could not sail in either scenario until the situation changes.':o.name+' lies inside the area ships would avoid in both scenarios, so goods from there probably could not sail.'}
-else if(cuts===1){cls='bad';head='Exposed · possible only in the milder case';body='Goods from '+o.name+' could still sail if the strait is closed, with a delay, but probably not under the wide exclusion zone, because the port lies inside it.'}
-else if(ext.length){const ds=ext.map(r=>r.days),lo=Math.min(...ds),hi=Math.max(...ds);cls='warn';head='Exposed · longer route, still possible';body='Ships from '+o.name+' to '+d.name+' would have to change course. On distance alone this adds '+(lo===hi?dur(lo):dur(lo)+' to '+dur(hi))+'. Freight rates, insurance and port queues would add more: see the market matrix.'}
-else{cls='ok';head='Not exposed on route';body='Ships from '+o.name+' to '+d.name+' do not sail close enough to Taiwan to change course in either scenario. Freight rates could still rise for everyone: see the market matrix.'}
+if(cuts===2){cls='bad';head='Exposed · shipping probably not possible';body='Taiwan\u2019s ports would lie inside the area ships avoid, so goods from '+o.name+' could not sail in either zone scenario until the situation changes. Under a quarantine, cargo could ship only after inspection, with delays and possible refusals.'}
+else if(ct.length){cls='cont';head='Exposed · contested in the wider case';body='Goods from '+o.name+' could still sail if the strait is closed, with a delay. Under the wide exclusion zone the port lies inside it. A zone declared by China would not necessarily close China\u2019s own ports, but owners and insurers may still avoid it, so the outcome is uncertain and the route cost is not estimated.'}
+else if(ext.length){const ds=ext.map(r=>r.days),lo=Math.min(...ds),hi=Math.max(...ds);cls='warn';head='Exposed · longer route, still possible';body='Ships from '+o.name+' to '+d.name+' would have to change course. On distance alone this adds '+(lo===hi?dur(lo):dur(lo)+' to '+dur(hi))+'. A quarantine would not change the route. Freight rates, insurance and port queues would add more: see the market matrix.'}
+else{cls='ok';head='Not exposed on route';body='Ships from '+o.name+' to '+d.name+' do not sail close enough to Taiwan to change course in any scenario. Freight rates could still rise for everyone: see the market matrix.'}
 $('vd').innerHTML='<div class="stat s-'+cls+'"><div class="code">'+head+'</div><p>'+body+'</p></div>';
-$('sc').innerHTML=['s100','s200'].map(k=>{const r=R[k],c=SCN[k],S=stt(r);
-const big=r.k==='cut'?'BLOCKED':r.k==='same'?'NO CHANGE':sh(r.days);
-const sm=r.k==='cut'?'Port lies inside the zone':r.k==='same'?'Route not affected':'+$'+f0(r.c40)+' per 40 ft (fuel, ship time)';
-return'<button class="seg" data-k="'+k+'" aria-pressed="'+(st.sc===k)+'"><span class="lab">'+c.k+' · '+c.t+'</span><span class="sub">'+c.s+'</span><span class="big c-'+S.c+'">'+big+'</span><span class="sub">'+sm+'</span></button>'}).join('');
+$('sc').innerHTML=KEYS.map(k=>{const r=R[k],c=SCN[k],S=stt(r);
+const sm=r.k==='cut'?'Port lies inside the zone':r.k==='same'?'Route not affected':r.k==='contested'?cText(k):'+'+sh(r.days).slice(1)+' · +$'+f0(r.c40)+' per 40 ft';
+return'<button class="seg" data-k="'+k+'" aria-pressed="'+(st.sc===k)+'"><span class="lab">'+c.k+' · '+c.t+'</span><span class="sub">'+c.s+'</span><span class="big c-'+S.c+'">'+S.t+'</span><span class="sub">'+sm+'</span></button>'}).join('');
 document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{st.sc=b.dataset.k;render()});
-const r=R[st.sc],S=stt(r),tn=totalNm(o,d);
-$('ro').innerHTML='<dt>Lane</dt><dd>'+o.name+' &rarr; '+d.name+'</dd><dt>Normal transit</dt><dd>~'+Math.round(tn/(st.sp*24))+' days</dd><dt>Scenario</dt><dd>'+SCN[st.sc].k+' · '+SCN[st.sc].t+'</dd><dt>Status</dt><dd class="c-'+S.c+'">'+S.t+'</dd><dt>Extra time</dt><dd class="big">'+(r.k==='extra'?sh(r.days):r.k==='same'?'NONE':'N/A')+'</dd><dt>Route cost</dt><dd class="big">'+(r.k==='extra'?'+$'+f0(r.c40):r.k==='same'?'NONE':'N/A')+'</dd>';
+const r=R[st.sc],S=stt(r),tn=totalNm(o,d),ne=r.k==='contested'?'NOT ESTIMATED':'N/A';
+$('ro').innerHTML='<dt>Lane</dt><dd>'+o.name+' &rarr; '+d.name+'</dd><dt>Normal transit</dt><dd>~'+Math.round(tn/(st.sp*24))+' days</dd><dt>Scenario</dt><dd>'+SCN[st.sc].k+' · '+SCN[st.sc].t+'</dd><dt>Status</dt><dd class="c-'+S.c+'">'+S.t+'</dd><dt>Extra time</dt><dd class="big">'+(r.k==='extra'?sh(r.days):r.k==='same'?'NONE':ne)+'</dd><dt>Route cost</dt><dd class="big">'+(r.k==='extra'?'+$'+f0(r.c40):r.k==='same'?'NONE':ne)+'</dd>';
 $('st').innerHTML='<b>Normal sea time</b> from '+o.name+' to '+d.name+' is about '+Math.round(tn/(st.sp*24))+' days ('+f0(tn)+' nm at '+st.sp+' knots), by way of Singapore and the Suez Canal. Port time and inland transport come on top.';
 $('rt').placeholder=f0(baseRate())+' (market)';
 drawMarket(o,d);drawMap(o);drawBoard();
 }
 function drawMarket(o,d){
-const M=LV.map(l=>market(o,st.sc,l)),sc=SCN[st.sc];
-let h='<div class="ph"><span><span class="n">05</span> &nbsp;Market stress matrix</span><b>'+sc.k+' · '+sc.t+'</b></div><div class="pb" style="padding-bottom:4px">';
-if(!M[0]){$('mk').innerHTML=h+'<p class="note">There is no sea route from '+o.name+' in this scenario, so no cost can be shown. Pick a different origin port to compare.</p></div>';return}
+const M=LV.map(l=>market(o,st.sc,l)),sc=SCN[st.sc],cr=calc(o,st.sc);
+let h='<div class="ph"><span><span class="n">03</span> &nbsp;Market stress matrix</span><b>'+sc.k+' · '+sc.t+'</b></div><div class="pb" style="padding-bottom:4px">';
+if(!M[0]){$('mk').innerHTML=h+'<p class="note">There is no sea route from '+o.name+' in this scenario, so no cost can be shown. Pick a different origin port or scenario to compare.</p></div>';return}
 const row=(lab,k)=>'<tr><td>'+lab+'</td>'+M.map(m=>'<td class="n">'+(m[k]<0.5?'\u2013':'$'+f0(m[k]))+'</td>').join('')+'</tr>';
-h+='<p class="note">Extra cost per 40-foot container, in US dollars, on top of today\u2019s rate of about $'+f0(baseRate())+'. Read the column that matches how severe you think the crisis would get.</p></div>';
+h+='<p class="note">Extra cost per 40-foot container, in US dollars, on top of today\u2019s rate of about $'+f0(baseRate())+'. Read the column that matches how severe you think the crisis would get.'+(cr.k==='contested'?' <b>Route cost is not estimated for this port</b>, because it is unclear whether ships could call. The other lines assume they could.':'')+'</p></div><div class="tw">';
 h+='<table><thead><tr><th></th>'+LV.map(l=>'<th><b>'+l.k+' · '+l.t+'</b><small>'+l.s+'</small></th>').join('')+'</tr></thead><tbody>';
 h+=row('Longer route (fuel, ship time)','detour')+row('Higher freight rate','freight')+row('War-risk insurance, ship','ship')+row('War-risk insurance, your goods','cargo')+row('Waiting at ports','queue');
 const mx=Math.max(...M.map(m=>m.total));
 h+='<tr class="tot"><td>Total extra</td>'+M.map(m=>'<td class="n">+$'+f0(m.total)+'<i class="bar2" style="width:'+(m.total/mx*100).toFixed(1)+'%"></i></td>').join('')+'</tr>';
 h+='<tr><td>Versus today\u2019s freight rate</td>'+M.map(m=>'<td class="n">+'+f0(m.pct)+'%</td>').join('')+'</tr>';
-h+='<tr><td>Extra time, route plus waiting</td>'+M.map(m=>'<td class="n">'+sh(m.days)+'</td>').join('')+'</tr></tbody></table>';
+h+='<tr><td>Extra time, route plus waiting</td>'+M.map(m=>'<td class="n">'+sh(m.days)+'</td>').join('')+'</tr></tbody></table></div>';
 $('mk').innerHTML=h;
 }
 function drawMap(o){
 const W=1000,x0=98,x1=147,y0=-1,y1=41,hm=my(y1)-my(y0),H=Math.round(W*hm/((x1-x0)*rad));
 const X=lo=>(lo-x0)/(x1-x0)*W,Y=la=>(my(y1)-my(la))/hm*H,pt=a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1);
 let s='<defs><pattern id="hz" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#ea5a5f" stroke-opacity=".55" stroke-width="1.6"/></pattern></defs>';
-let GL='';for(let lo=100;lo<=145;lo+=5){s+='<line x1="'+X(lo)+'" x2="'+X(lo)+'" y1="0" y2="'+H+'" stroke="#131c25" stroke-width="1"/>';GL+='<text x="'+(X(lo)+4)+'" y="'+(H-6)+'">'+lo+'\u00b0E</text>'}
+let GL='';
+for(let lo=100;lo<=145;lo+=5){s+='<line x1="'+X(lo)+'" x2="'+X(lo)+'" y1="0" y2="'+H+'" stroke="#131c25" stroke-width="1"/>';GL+='<text x="'+(X(lo)+4)+'" y="'+(H-6)+'">'+lo+'\u00b0E</text>'}
 for(let la=0;la<=40;la+=5){s+='<line y1="'+Y(la)+'" y2="'+Y(la)+'" x1="0" x2="'+W+'" stroke="#131c25" stroke-width="1"/>';GL+='<text x="'+(W-6)+'" y="'+(Y(la)-4)+'" text-anchor="end">'+la+'\u00b0N</text>'}
 s+='<path fill="var(--land)" stroke="#6f889c" stroke-width="1" d="'+D.land.map(r=>'M'+r.map(pt).join('L')+'Z').join('')+'"/>';
-s+='';const other=st.sc==='s100'?'s200':'s100',Zo=D.zones[other],Z=D.zones[st.sc];
-s+='<path d="M'+Zo.map(pt).join('L')+'Z" fill="none" stroke="#4d5d6c" stroke-dasharray="2 5" stroke-width="1.2"/>';
+const faint=k=>'<path d="M'+D.zones[k].map(pt).join('L')+'Z" fill="none" stroke="#4d5d6c" stroke-dasharray="2 5" stroke-width="1.2"/>';
+if(st.sc==='q'){
+s+=faint('s100')+faint('s200');
+s+='<text x="'+X(121.0)+'" y="'+(Y(26.6))+'" text-anchor="middle" style="fill:var(--cont)">INSPECTION · TAIWAN-BOUND SHIPPING</text>';
+}else{
+const Z=D.zones[st.sc],other=st.sc==='s100'?'s200':'s100';
+s+=faint(other);
 s+='<path d="M'+Z.map(pt).join('L')+'Z" fill="url(#hz)" stroke="var(--bad)" stroke-dasharray="7 4" stroke-width="1.5"/>';
 const top=Z.reduce((a,b)=>b[1]>a[1]?b:a);
 s+='<text x="'+X(top[0])+'" y="'+(Y(top[1])-8)+'" text-anchor="middle" style="fill:var(--bad)">EXCLUSION '+SCN[st.sc].n+'</text>';
+}
 s+='<text x="'+X(121.0)+'" y="'+(Y(23.7)+4)+'" text-anchor="middle" style="fill:var(--tx)">TAIWAN</text>';
-s+=GL;const r=calc(o,st.sc),hub=D.hub,pl=p=>'M'+p.map(pt).join('L');
+s+=GL;
+const r=calc(o,st.sc),hub=D.hub,pl=p=>'M'+p.map(pt).join('L');
 if(o.kind==='g'){
 const base=o.s.normal.path;
 if(r.k==='extra')s+='<path d="'+pl(base)+'" fill="none" stroke="#6b7c8c" stroke-width="1.6" stroke-dasharray="5 4"/><path d="'+pl(o.s[st.sc].path)+'" fill="none" stroke="var(--warn)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
-else s+='<path d="'+pl(base)+'" fill="none" stroke="'+(r.k==='cut'?'#6b7c8c':'var(--ok)')+'" stroke-width="'+(r.k==='cut'?1.6:3)+'" '+(r.k==='cut'?'stroke-dasharray="5 4"':'')+' stroke-linejoin="round" stroke-linecap="round"/>';
+else{const dash=r.k==='cut'||r.k==='contested',col=r.k==='cut'?'#6b7c8c':r.k==='contested'?'var(--cont)':'var(--ok)';
+s+='<path d="'+pl(base)+'" fill="none" stroke="'+col+'" stroke-width="'+(dash?1.8:3)+'" '+(dash?'stroke-dasharray="5 4"':'')+' stroke-linejoin="round" stroke-linecap="round"/>'}
 }
 s+='<g><rect x="'+(X(hub[0])-4)+'" y="'+(Y(hub[1])-4)+'" width="8" height="8" fill="none" stroke="var(--cy)" stroke-width="1.5"/><text x="'+(X(hub[0])+10)+'" y="'+(Y(hub[1])-8)+'" style="fill:var(--cy)">HUB · TO EUROPE VIA SUEZ</text></g>';
 D.origins.forEach(p=>{
@@ -276,11 +290,11 @@ if(o.lon>=x0&&o.lon<=x1){const left=o.lon>(x0+x1)/2-4;s+='<text x="'+(X(o.lon)+(
 const m=$('m');m.setAttribute('viewBox','0 0 '+W+' '+H);m.innerHTML=s;
 m.querySelectorAll('.pt').forEach(g=>{const go=()=>{st.o=g.dataset.id;$('o').value=st.o;render()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
 $('mt').textContent=SCN[st.sc].k+' · '+SCN[st.sc].t;
-$('lg').innerHTML='<span><i style="border-color:var(--warn)"></i>Diverted route</span><span><i style="border-color:var(--ok)"></i>Unchanged route</span><span><i style="border-color:#6b7c8c;border-top-style:dashed"></i>Normal route</span><span><i style="border-color:var(--bad);border-top-style:dashed"></i>Area ships avoid</span><span>Click a port to select it</span>';
+$('lg').innerHTML='<span><i style="border-color:var(--warn)"></i>Diverted route</span><span><i style="border-color:var(--ok)"></i>Unchanged route</span><span><i style="border-color:#6b7c8c;border-top-style:dashed"></i>Normal route</span><span><i style="border-color:var(--bad);border-top-style:dashed"></i>Area ships avoid</span><span><i style="border-color:var(--cont);border-top-style:dashed"></i>Contested port</span><span>Click a port to select it</span>';
 }
 function drawBoard(){
 $('bt').textContent=SCN[st.sc].k+' · '+SCN[st.sc].t;
-$('bd').innerHTML=D.origins.map(p=>{const r=calc(p,st.sc),S=stt(r),v=r.k==='cut'?'BLOCKED':r.k==='same'?'OPEN':sh(r.days);
+$('bd').innerHTML=D.origins.map(p=>{const r=calc(p,st.sc),S=stt(r),v=r.k==='extra'?sh(r.days):S.t;
 return'<button class="cell'+(p.id===st.o?' on':'')+'" data-id="'+p.id+'"><i class="dot b-'+S.c+'"></i><span class="nm">'+p.name+'</span><span class="vl c-'+S.c+'">'+v+'</span></button>'}).join('');
 document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{st.o=b.dataset.id;$('o').value=st.o;render();window.scrollTo({top:0,behavior:'smooth'})});
 }
@@ -295,6 +309,7 @@ $('rt').oninput=e=>{const v=+e.target.value;st.rate=v>0?v:0;render()};
 }
 function start(){D=JSON.parse($('dj').textContent);build();render()}
 start();
+
 </script>
 </body>
 </html>

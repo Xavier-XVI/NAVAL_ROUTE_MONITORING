@@ -8,7 +8,8 @@ It was inspired by a LinkedIn post by Stephane Peden (French Chamber Taiwan) sug
 
 ## What it shows
 
-- Whether your port is cut off, delayed, or unaffected in two scenarios: **Taiwan Strait closed** (ships keep 100 nautical miles from Taiwan) and **Wide exclusion zone** (200 nautical miles).
+- Whether your port is blocked, delayed, contested or open in three scenarios: **Strait closed** (ships keep 100 nautical miles from Taiwan), **Wide exclusion zone** (200 nautical miles) and **Quarantine** (inspections of ships to and from Taiwan, no lane closed).
+- Ports that lie inside a zone but are not Taiwan's own are shown as **contested**, not blocked, because a zone declared by China would not necessarily close China's own ports. No route cost is estimated for them.
 - The extra sailing time and the extra fuel and ship cost for the longer route.
 - A low / medium / large estimate of what a market reaction could add: higher freight rates, war-risk insurance, and waiting at ports.
 - A map of the rerouted lane.
@@ -34,6 +35,7 @@ The links to each source are on the page, under "How the market effects were est
 - **No updates.** This is a snapshot from 17 December 2026. Nothing refreshes automatically. Rates, fuel prices and insurance levels change quickly, so check them again before you rely on the numbers.
 - **Estimates, not forecasts.** There has never been a closure of the Taiwan Strait to learn from. The low, medium and large cases are borrowed from past crises (the 2022 drills, the Red Sea diversions of 2024, the 2021 shipping shortage). The multiples and percentages are my own judgement.
 - **The exclusion distances are assumptions.** 100 and 200 nautical miles are my choices, not official figures.
+- **The quarantine scenario has no precedent.** It is my judgement of a step short of a blockade.
 - **Simplified routing.** Ships are assumed to sail from the port you pick to Europe via Singapore and Suez. Real services, transshipment and the Cape of Good Hope option are not modelled.
 - **Not advice.** Do not use it for insurance, legal or financial decisions.
 
