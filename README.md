@@ -1,6 +1,6 @@
-# Taiwan route check
+# Situation Awareness Monitoring
 
-A free, one-page tool for importers. Pick the Asian port your goods leave from and the European port they arrive at. The page shows whether ships on that route would have to change course if the Taiwan Strait were closed or a wide exclusion zone were declared around Taiwan, and roughly what that could add in time and cost per 40-foot container.
+A free, one-page monitoring view for importers. Pick the Asian port your goods leave from and the European port they arrive at. The page shows whether ships on that route would have to change course if the Taiwan Strait were closed or a wide exclusion zone were declared around Taiwan, and roughly what that could add in time and cost per 40-foot container.
 
 **Live page:** https://xavier-xvi.github.io/NAVAL_ROUTE_MONITORING/
 

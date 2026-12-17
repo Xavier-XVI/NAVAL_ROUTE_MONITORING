@@ -5,99 +5,156 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Taiwan route check</title>
+<meta name="color-scheme" content="dark">
+<title>Situation Awareness Monitoring</title>
 <style>
-:root{--bg:#f6f8fa;--card:#fff;--ink:#14212e;--ink2:#566574;--line:#dbe2e8;--sea:#e8f0f6;--land:#cfd8df;--accent:#1f5fa8;--ok:#177d61;--warn:#b06a0a;--bad:#c0392b;--mut:#7a8794;--okbg:#e4f3ee;--warnbg:#fbf0dc;--badbg:#fae6e3;
---sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e161e;--card:#15202b;--ink:#e6edf3;--ink2:#9aa9b6;--line:#26343f;--sea:#101c27;--land:#26364a;--accent:#6fa8e8;--ok:#3fc79d;--warn:#e3a13a;--bad:#f06a5a;--mut:#8896a3;--okbg:#12302a;--warnbg:#33290f;--badbg:#3a1d1a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e161e;--card:#15202b;--ink:#e6edf3;--ink2:#9aa9b6;--line:#26343f;--sea:#101c27;--land:#26364a;--accent:#6fa8e8;--ok:#3fc79d;--warn:#e3a13a;--bad:#f06a5a;--mut:#8896a3;--okbg:#12302a;--warnbg:#33290f;--badbg:#3a1d1a;color-scheme:dark}
+:root{--bg:#070b10;--panel:#0d141b;--panel2:#111b25;--line:#1c2833;--line2:#2a3a48;--tx:#cdd7e0;--dim:#8394a4;--mute:#4d5d6c;--ok:#3fb68b;--warn:#e0a53a;--bad:#ea5a5f;--cy:#5cc8e8;--sea:#05090d;--land:#2a3b4b;
+--mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
-.w{max-width:1040px;margin:0 auto;padding:22px 16px 48px;display:flex;flex-direction:column;gap:16px}
-h1{font-size:26px;font-weight:600;margin:0;text-wrap:balance;line-height:1.25}
-h2{font-size:16px;font-weight:600;margin:0 0 6px}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 p{margin:0}
-.sub{color:var(--ink2);max-width:62ch;margin-top:6px}
-.tag{display:inline-block;font:500 12px var(--mono);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:8px;color:var(--ink2);vertical-align:4px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:700px){.form{grid-template-columns:1fr}}
-label.f{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
-select,input[type=number]{font:inherit;font-weight:400;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:42px;width:100%}
-.help{font-size:13px;color:var(--ink2);font-weight:400}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.verdict{border-radius:8px;padding:16px 18px;border:1px solid}
-.verdict b{display:block;font-size:20px;font-weight:600;margin-bottom:2px}
-.v-ok{background:var(--okbg);border-color:var(--ok)}.v-ok b{color:var(--ok)}
-.v-warn{background:var(--warnbg);border-color:var(--warn)}.v-warn b{color:var(--warn)}
-.v-bad{background:var(--badbg);border-color:var(--bad)}.v-bad b{color:var(--bad)}
-.sc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:700px){.sc{grid-template-columns:1fr}}
-.scb{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
-.scb[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.scb .t{font-weight:600;font-size:16px}
-.scb .s{font-size:13px;color:var(--ink2)}
-.scb .r{font:500 22px var(--mono);margin-top:6px}
-.scb .r2{font-size:14px;color:var(--ink2)}
-details.d{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
-details.d>summary{cursor:pointer;font-weight:500;font-size:15px;color:var(--ink)}
-details.d>summary::marker{color:var(--accent)}
-details.d[open]>summary{margin-bottom:8px}
-.note{font-size:14px;color:var(--ink2);margin-top:8px}
-.note b{color:var(--ink);font-weight:500}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:12px 20px;border-bottom:1px solid var(--line2);background:var(--panel)}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:26px;height:26px;border:1px solid var(--cy);position:relative;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;background:var(--cy)}
+.mark::before{left:50%;top:-5px;bottom:-5px;width:1px}
+.mark::after{top:50%;left:-5px;right:-5px;height:1px}
+.mark i{position:absolute;inset:7px;border:1px solid var(--cy);border-radius:50%}
+.brand h1{margin:0;font:600 15px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tx)}
+.brand .s{font:12px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-top:2px}
+.meta{font:12px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase;display:flex;gap:18px;flex-wrap:wrap}
+.meta b{color:var(--tx);font-weight:500}
+.meta .live{color:var(--ok)}
+.wrap{max-width:1360px;margin:0 auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:12px}
+.intro{color:var(--dim);max-width:78ch;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);min-width:0}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ph b{font-weight:500;color:var(--tx)}
+.ph .n{color:var(--cy)}
+.pb{padding:12px}
+label.f{display:flex;flex-direction:column;gap:6px;font:11.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+label.f+label.f{margin-top:12px}
+select,input[type=number]{font:14px var(--sans);letter-spacing:0;text-transform:none;color:var(--tx);background:var(--bg);border:1px solid var(--line2);border-radius:0;padding:9px 10px;min-height:42px;width:100%}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 17px) 18px,calc(100% - 12px) 18px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.help{font:12.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--dim)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:1px}
+.stat{border-left:4px solid var(--line2);padding:12px 14px;background:var(--panel2)}
+.stat .code{font:600 14px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.stat p{margin-top:6px;color:var(--tx);font-size:14px}
+.s-ok{border-color:var(--ok)}.s-ok .code{color:var(--ok)}
+.s-warn{border-color:var(--warn)}.s-warn .code{color:var(--warn)}
+.s-bad{border-color:var(--bad)}.s-bad .code{color:var(--bad)}
+.segs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line2)}
+.seg{font:inherit;color:var(--tx);background:var(--panel);border:0;border-radius:0;padding:11px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.seg[aria-pressed=true]{background:var(--panel2);box-shadow:inset 0 2px 0 var(--cy)}
+.seg:hover{background:var(--panel2)}
+.seg .lab{font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.seg .sub{font-size:12px;color:var(--dim)}
+.seg .big{font:500 20px var(--mono);margin-top:4px;font-variant-numeric:tabular-nums}
+.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-bad{color:var(--bad)}
+dl.ro{margin:0;display:grid;grid-template-columns:auto 1fr;gap:0}
+dl.ro dt,dl.ro dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+dl.ro dt{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-right:14px}
+dl.ro dd{text-align:right;font:14px var(--mono);font-variant-numeric:tabular-nums}
+dl.ro dd.big{font-size:20px}
+dl.ro>*:nth-last-child(-n+2){border-bottom:0}
+.map{display:block;width:100%;height:auto;background:var(--sea)}
+.map text{font:15px var(--mono);fill:var(--dim);paint-order:stroke;stroke:var(--sea);stroke-width:4px;letter-spacing:.03em}
+.map .pt{cursor:pointer}
+.map .pt:focus-visible{outline:none}
+.map .pt:focus-visible circle.hit{stroke:var(--cy);stroke-width:2}
+.lg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:9px 12px;border-top:1px solid var(--line);font:11.5px var(--mono);letter-spacing:.06em;color:var(--dim);text-transform:uppercase}
+.lg i{display:inline-block;width:16px;height:0;border-top:3px solid;margin-right:6px;vertical-align:middle}
 .tw{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
-th{text-align:right;font-weight:500;padding:8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:600px}
+th{font:11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:400;text-align:right;padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:bottom}
 th:first-child{text-align:left}
-th small{display:block;font-weight:400;font-size:12px;color:var(--ink2)}
-td{padding:8px;border-bottom:1px solid var(--line)}
-td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
-tr.tot td{font-weight:600;border-top:2px solid var(--line)}
-tr.tot td.n{font-size:16px}
-.as{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:10px}
-.as label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500}
-svg{display:block;width:100%;height:auto;background:var(--sea);border-radius:6px}
-svg text{font:500 13px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--sea);stroke-width:3.5px}
-.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink2);margin-top:8px}
-.lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
-.src{padding-left:18px;margin:6px 0 0;font-size:13px;color:var(--ink2)}.src li{margin-bottom:5px}
-a{color:var(--accent)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+th b{display:block;color:var(--tx);font-weight:600}
+th small{display:block;font:12px var(--sans);letter-spacing:0;text-transform:none;color:var(--dim);margin-top:2px}
+td{padding:9px 12px;border-bottom:1px solid var(--line)}
+td.n{text-align:right;font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums;position:relative}
+tr.tot td{border-top:1px solid var(--line2);background:var(--panel2);font-weight:600}
+tr.tot td.n{font-size:17px;padding-bottom:14px}
+tr.tot td .bar2{position:absolute;right:12px;bottom:5px;height:3px;background:var(--cy);max-width:calc(100% - 24px);margin:0;display:block}
+.note{font-size:13.5px;color:var(--dim);margin-top:8px}
+.note b{color:var(--tx);font-weight:500}
+.note:first-child{margin-top:0}
+.as{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:12px}
+details.d{background:var(--panel);border:1px solid var(--line)}
+details.d>summary{cursor:pointer;padding:10px 12px;font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);list-style:none;display:flex;gap:10px;align-items:center}
+details.d>summary::-webkit-details-marker{display:none}
+details.d>summary::before{content:"+";color:var(--cy);font-size:14px;width:10px}
+details.d[open]>summary::before{content:"\2212"}
+details.d[open]>summary{color:var(--tx);border-bottom:1px solid var(--line)}
+details.d>.in{padding:12px}
+details.d>*:not(summary):not(.in){margin-left:12px;margin-right:12px}
+details.d>p:nth-child(2){margin-top:12px}
+details.d>*:last-child{margin-bottom:12px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1px;background:var(--line)}
+.cell{font:inherit;color:var(--tx);background:var(--panel);border:0;border-radius:0;padding:9px 12px;display:flex;align-items:center;gap:9px;cursor:pointer;text-align:left;min-width:0}
+.cell:hover{background:var(--panel2)}
+.cell.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--cy)}
+.cell .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.b-ok{background:var(--ok)}.b-warn{background:var(--warn)}.b-bad{background:var(--bad)}
+.cell .nm{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell .vl{font:12px var(--mono);font-variant-numeric:tabular-nums}
+.src{padding-left:18px;margin:8px 12px 12px;font-size:13px;color:var(--dim)}.src li{margin-bottom:5px}
+a{color:var(--cy)}
+h2.h{font:11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:14px 12px 0;font-weight:400}
+.foot{border-top:1px solid var(--line2);padding-top:12px;font:12px var(--mono);letter-spacing:.04em;color:var(--dim)}
+.foot b{color:var(--tx);font-weight:500}
+.foot p+p{margin-top:6px;font-family:var(--sans);letter-spacing:0;font-size:12.5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.as label.f{margin-top:0}
 </style>
 </head>
 <body>
-<div class="w">
-<header>
-<h1>Is your supply route exposed to a Taiwan crisis?<span class="tag">draft</span></h1>
-<p class="sub">Pick the port your goods leave from and where they arrive in Europe. You don't need to know the shipping line or the route. We check whether ships on that route would have to change course if China closes the Taiwan Strait or declares a wide exclusion zone, and what it could cost you.</p>
+<header class="bar">
+<div class="brand"><span class="mark" aria-hidden="true"><i></i></span><div><h1>Situation Awareness Monitoring</h1><div class="s">Taiwan Strait &middot; Maritime supply exposure</div></div></div>
+<div class="meta"><span>Snapshot <b>2026-12-17</b></span><span>Open sources only</span><span class="live">Static page &middot; no live feed</span></div>
 </header>
-
-<p class="note" style="margin-top:0"><b>Data as of:</b> freight rate 3 Dec 2026 (Drewry) · bunker fuel price to 9 Dec 2026 · ship charter rate July 2026 · war-risk premiums July 2026 · port waiting times 2024 to 2025. Prices move fast, so check them again before you rely on the numbers. Last updated 17 Dec 2026.</p>
-<section class="card">
-<div class="form">
-<label class="f">Port your goods leave from<select id="o"></select><span class="help">Ask your supplier for the "port of loading", or pick the biggest port near the factory. The cities listed are the areas each port usually serves.</span></label>
-<label class="f">Port they arrive at in Europe<select id="d"></select><span class="help">Where the container is unloaded, before trucking or rail.</span></label>
-</div>
-</section>
-
+<div class="wrap">
+<p class="intro">Choose the port your goods leave from and where they arrive in Europe. No need to know the shipping line or route. The page checks whether ships on that route would have to change course if China closes the Taiwan Strait or declares a wide exclusion zone, and what that could cost you.</p>
+<div class="grid">
+<div class="col">
+<section class="panel"><div class="ph"><span><span class="n">01</span> &nbsp;Route</span></div><div class="pb">
+<label class="f">Origin port<select id="o"></select><span class="help">Ask your supplier for the "port of loading", or pick the biggest port near the factory. Cities in brackets are the areas each port usually serves.</span></label>
+<label class="f">Destination port<select id="d"></select><span class="help">Where the container is unloaded, before trucking or rail.</span></label>
+</div></section>
 <section id="vd"></section>
-<section class="sc" id="sc"></section>
+<section class="panel"><div class="ph"><span><span class="n">02</span> &nbsp;Scenario</span></div><div class="segs" id="sc"></div></section>
+<section class="panel"><div class="ph"><span><span class="n">03</span> &nbsp;Readout</span></div><div class="pb"><dl class="ro" id="ro"></dl></div></section>
+</div>
+<div class="col">
+<section class="panel"><div class="ph"><span><span class="n">04</span> &nbsp;Theatre view</span><b id="mt"></b></div>
+<svg class="map" id="m" role="img" aria-label="Map of East Asia showing port status, the area ships avoid around Taiwan, and the selected sea route"></svg>
+<div class="lg" id="lg"></div></section>
+</div>
+</div>
 
-<details class="d"><summary>What these numbers mean</summary>
-<p class="note" id="st" style="margin-top:0"></p>
-<p class="note"><b>The two cards above</b> show only the longer sea route: extra time, and the extra fuel and ship running cost per 40-foot container, in US dollars. That is not what you would be charged. The table below adds what a real crisis would do to freight rates, insurance and port queues, which is far larger.</p>
+<section class="panel tw" id="mk"></section>
+
+<section class="panel"><div class="ph"><span><span class="n">06</span> &nbsp;Port status board</span><b id="bt"></b></div><div class="board" id="bd"></div></section>
+
+<details class="d"><summary>Reading these numbers</summary>
+<p class="note" id="st"></p>
+<p class="note"><b>Readout and scenario cards</b> show only the longer sea route: extra time, plus extra fuel and ship running cost per 40-foot container in US dollars. That is not what you would be charged. The market matrix adds what a real crisis would do to freight rates, insurance and port queues, which is far larger.</p>
 <p class="note">In the August 2022 drills, shipbrokers estimated up to three days of delay for ships rerouted around Taiwan, more than the sea-distance figures here.</p>
-<div class="as">
-<label>Ship speed, knots<input type="number" id="sp" min="10" max="22" step="1"><span class="help">My assumption for Asia to Europe services.</span></label>
-<label>Fuel, $ per tonne<input type="number" id="fu" min="300" max="1500" step="10"><span class="help">Singapore VLSFO, December 2026 average to the 9th.</span></label>
-<label>Ship cost, $ per day<input type="number" id="ch" min="10000" max="150000" step="1000"><span class="help">6,500 container ship charter rate, July 2026.</span></label>
-<label>Containers on board<input type="number" id="ld" min="500" max="24000" step="100"><span class="help">About 85% of a 6,500 ship (my assumption).</span></label>
-</div></details>
+</details>
 
-<section class="card tw" id="mk"></section>
-
-<section class="card"><h2 id="mt">Route on the map</h2><svg id="m" role="img" aria-label="Map of the sea route from the Asian port, with the area ships avoid around Taiwan"></svg><div class="lg" id="lg"></div></section>
-
+<details class="d"><summary>Assumptions you can change</summary><div class="in"><div class="as">
+<label class="f">Ship speed, knots<input type="number" id="sp" min="10" max="22" step="1"><span class="help">My assumption for Asia to Europe services.</span></label>
+<label class="f">Fuel, $ per tonne<input type="number" id="fu" min="300" max="1500" step="10"><span class="help">Singapore VLSFO, December 2026 average to the 9th.</span></label>
+<label class="f">Ship cost, $ per day<input type="number" id="ch" min="10000" max="150000" step="1000"><span class="help">6,500 container ship charter rate, July 2026.</span></label>
+<label class="f">Containers on board<input type="number" id="ld" min="500" max="24000" step="100"><span class="help">About 85% of a 6,500 ship (my assumption).</span></label>
+<label class="f">Your freight rate, $ per 40 ft<input type="number" id="rt" min="0" step="50"><span class="help">Leave empty to use the Drewry rate for your European port.</span></label>
+<label class="f">Value of goods in the container, $<input type="number" id="gv" min="0" step="1000"><span class="help">Used for war-risk insurance on your goods.</span></label>
+<label class="f">Ship value, $ million<input type="number" id="hv" min="10" max="300" step="5"><span class="help">My assumption for a 6,500 container ship.</span></label>
+</div></div></details>
 <details class="d"><summary>How the two scenarios were chosen</summary>
 <p class="note" style="margin-top:0">Both scenarios assume pressure from China, so ships cannot simply hug Taiwan's east coast. Instead they must keep a set distance from Taiwan. The distances are my judgement, not official figures.</p>
 <p class="note"><b>Strait closed, 100 nautical miles (185 km).</b> In 2022, missiles fell in the sea east of Taiwan, and <a href="https://maritime-executive.com/article/china-launches-11-ballistic-missiles-into-waters-around-taiwan" target="_blank" rel="noopener noreferrer">Japan's ministry said five landed inside its exclusive economic zone</a>. Shipowners rerouted, and <a href="https://www.taipeitimes.com/News/biz/archives/2022/08/05/2003782973" target="_blank" rel="noopener noreferrer">shipbrokers estimated delays of up to three days</a>. I assume owners would stay well outside the danger areas, about four times Taiwan's 24 nm contiguous zone.</p>
@@ -105,34 +162,40 @@ a{color:var(--accent)}
 <p class="note"><b>How routes are found.</b> A grid of sea cells 0.1 degrees wide (about 6 nm) around Asia, with land from Natural Earth coastlines. The shortest sea path is found for each port while avoiding the zone around Taiwan, using Taiwan's real outline. The leg from Singapore to Europe uses the open searoute network via Suez; a Cape of Good Hope routing would add the same Taiwan detour. Mainland Chinese ports inside a zone may leave through it, but if no way out remains, the page says shipping is probably not possible. Taiwan's own ports are treated as unusable inside either zone.</p>
 <p class="note">As a spot check, Shanghai to Le Havre comes out at about 10,240 nm, close to the roughly 10,500 nm I recall from memory, which I have not verified against a source.</p>
 </details>
-
 <details class="d"><summary>How the market effects were estimated, and sources</summary>
 <p class="note" style="margin-top:0">There is no past Taiwan closure to copy, so each level borrows from a real crisis. These are my judgement, built on the figures below. Freight is by far the biggest part.</p>
 <p class="note"><b>Freight rate.</b> Today's spot rate is the baseline: Shanghai to Rotterdam was <a href="https://www.shipuniverse.com/news/drewry-world-container-index-jumps-7-as-asia-europe-freight-rates-surge-up-to-16/" target="_blank" rel="noopener noreferrer">$3,994 per 40-foot container on 3 December 2026, and Shanghai to Genoa $5,577 (Drewry)</a>. Medium uses a 2.2 times multiple: in the first two weeks of the Red Sea diversions, <a href="https://www.seatrade-maritime.com/containers/asia-europe-spot-container-rates-up-over-100-due-to-red-sea-terror" target="_blank" rel="noopener noreferrer">Shanghai to Rotterdam rose 115% to $3,577</a>. Large uses 3.5 times: by mid-January 2024 the rate had <a href="https://www.hellenicshippingnews.com/red-sea-crisis-diverts-attention-back-to-shipping/" target="_blank" rel="noopener noreferrer">risen 246% to $4,951</a>. At today's base that gives about $14,000, close to the <a href="https://www.hellenicshippingnews.com/?p=889555" target="_blank" rel="noopener noreferrer">$14,558 reached in September 2021</a>. Low uses 1.25 times and has no direct precedent. Routes that avoid Taiwan still get half the freight and queue effects, because ships and boxes get tied up everywhere.</p>
 <p class="note"><b>War-risk insurance on the ship.</b> An additional premium is charged as a share of the ship's value for each dangerous transit. <a href="https://www.spglobal.com/energy/en/news-research/latest-news/shipping/072226-middle-east-shipping-insurance-costs-rise-on-hormuz-risks-marsh" target="_blank" rel="noopener noreferrer">Marsh reported 0.5% for Bab al-Mandab and 7.5% to 10% for Hormuz in July 2026</a>. After a truce, <a href="https://www.spglobal.com/energy/en/news-research/latest-news/shipping/062326-war-cover-available-for-hormuz-trades-but-transit-challenges-remain-insurers" target="_blank" rel="noopener noreferrer">Hormuz premiums fell to 3% to 4%, against 0.25% before the war</a>. I use 0.1% for Low, 0.5% for Medium and 3% for Large, on a ship valued at $90 million (my assumption). Taiwan was not designated a war-risk zone in 2022, <a href="https://www.insurancejournal.com/news/international/2022/08/04/678688.htm" target="_blank" rel="noopener noreferrer">according to a trader and a broker at the time</a>.</p>
 <p class="note"><b>War-risk insurance on your goods.</b> Cargo war cover is priced on the goods' value, and during the Hormuz crisis <a href="https://riskandinsurance.com/how-marine-insurers-are-navigating-a-new-era-of-geopolitical-volatility/" target="_blank" rel="noopener noreferrer">ranges were quoted from 2 cents to 2 percent</a>. I use 0.02%, 0.2% and 1% of the value you enter.</p>
 <p class="note"><b>Port queues.</b> Normal waiting at Rotterdam was around <a href="https://www.jctrans.com/en/news/11703" target="_blank" rel="noopener noreferrer">1.2 days on average, with some ships waiting up to 4</a>. During congestion, <a href="https://www.lloydslist.com/LL1153750/Northern-Europe-port-congestion-to-last-until-at-least-August" target="_blank" rel="noopener noreferrer">HMM warned of waits up to six days at Hamburg</a>, and during the Red Sea diversions <a href="https://mykn.kuehne-nagel.com/news/article/port-operational-updates-from-around-the-worl-19-Jun-2024" target="_blank" rel="noopener noreferrer">Colombo transshipments waited two weeks</a>. I use 1, 3 and 7 extra days. Each day costs the ship's time (about $24 per container at the settings above) plus a storage and demurrage allowance of $75, the low end of the <a href="https://www.tradlinx.com/blog/posts/worldwide-port-delays-surge-300-in-june-2025-critical-hubs-like-singapore-cape-town-and-rotterdam-hit-hard" target="_blank" rel="noopener noreferrer">$75 to $300 per container per day range</a>.</p>
-<h2 style="margin-top:14px">Other sources</h2>
+<h2 class="h">Other sources</h2>
 <ul class="src">
 <li><a href="https://engine.online/news/east-of-suez-market-update-9-dec-853f" target="_blank" rel="noopener noreferrer">Engine, bunker prices, 9 December 2026</a></li>
 <li><a href="https://transportgeography.org/?page_id=5955" target="_blank" rel="noopener noreferrer">The Geography of Transport Systems, containership fuel use</a></li>
 <li><a href="https://container-news.com/maersk-cma-cgm-and-hapag-lloyd-drive-charter-activity/" target="_blank" rel="noopener noreferrer">Container News on the New ConTex charter index</a></li>
 <li><a href="https://pypi.org/project/searoute/" target="_blank" rel="noopener noreferrer">searoute-py</a> and <a href="https://www.npmjs.com/package/world-atlas" target="_blank" rel="noopener noreferrer">world-atlas</a> (Natural Earth) for routing and coastlines</li>
 </ul></details>
-<p class="note">Illustrative estimates from public data and my own assumptions, not a forecast or advice. Nothing you type leaves your browser.</p>
+
+<footer class="foot">
+<p><b>DATA AS OF</b> freight rate 3 Dec 2026 (Drewry) &middot; bunker fuel to 9 Dec 2026 &middot; ship charter July 2026 &middot; war-risk premiums July 2026 &middot; port waits 2024 to 2025 &middot; <b>LAST UPDATED</b> 17 Dec 2026</p>
+<p>Illustrative estimates from public data and my own assumptions, not a forecast or advice. Prices move fast, so check them again before you rely on the numbers. This page is a single static file. Nothing you type leaves your browser, and it contacts no other site.</p>
+</footer>
 </div>
 <script id="dj" type="application/json">{"hub":[105.4,2.0],"origins":[{"id":"shanghai","name":"Shanghai","country":"China","hint":"Shanghai, Suzhou, Wuxi, Changzhou, Nantong","lon":122.07,"lat":30.63,"kind":"g","taiwan":false,"s":{"normal":{"nm":1985,"path":[[122.1,30.6],[121.9,30.1],[122.0,29.8],[122.0,29.2],[121.6,28.4],[120.3,26.9],[119.6,25.5],[113.7,18.5],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2127,"path":[[122.1,30.6],[122.9,29.1],[124.0,24.3],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":2450,"path":[[122.1,30.6],[124.9,27.1],[125.0,26.9],[125.1,26.7],[125.2,26.5],[125.3,26.3],[125.4,26.1],[125.5,25.9],[125.6,25.4],[125.6,24.5],[124.5,13.7],[124.2,12.7],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"ningbo","name":"Ningbo-Zhoushan","country":"China","hint":"Ningbo, Hangzhou, Yiwu, Shaoxing, Wenzhou","lon":121.95,"lat":29.93,"kind":"g","taiwan":false,"s":{"normal":{"nm":1941,"path":[[122.0,29.9],[122.0,29.2],[121.6,28.4],[120.3,26.9],[119.6,25.5],[113.7,18.5],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2088,"path":[[122.0,29.9],[124.0,24.8],[124.0,24.3],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":2422,"path":[[122.0,29.9],[124.9,27.1],[125.0,26.9],[125.1,26.7],[125.2,26.5],[125.3,26.3],[125.4,26.1],[125.5,25.9],[125.6,25.4],[125.6,24.5],[124.5,13.7],[124.2,12.7],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"qingdao","name":"Qingdao","country":"China","hint":"Qingdao, Jinan, Yantai, Weifang (Shandong)","lon":120.3,"lat":36.05,"kind":"g","taiwan":false,"s":{"normal":{"nm":2321,"path":[[120.3,36.0],[121.9,31.9],[121.9,30.1],[122.0,29.8],[122.0,29.2],[121.6,28.4],[120.3,26.9],[119.6,25.5],[113.7,18.5],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2466,"path":[[120.3,36.0],[124.0,26.3],[124.0,24.3],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":2778,"path":[[120.3,36.0],[125.0,26.9],[125.1,26.7],[125.2,26.5],[125.3,26.3],[125.4,26.1],[125.5,25.9],[125.6,25.4],[125.6,24.5],[124.5,13.7],[124.2,12.7],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"tianjin","name":"Tianjin","country":"China","hint":"Tianjin, Beijing, Hebei, Tangshan","lon":117.75,"lat":39.0,"kind":"g","taiwan":false,"s":{"normal":{"nm":2647,"path":[[117.8,39.0],[122.6,37.5],[122.7,37.4],[122.4,30.0],[122.3,29.9],[121.6,28.4],[120.3,26.9],[119.6,25.5],[113.7,18.5],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2774,"path":[[117.8,39.0],[122.6,37.5],[122.7,37.4],[124.0,24.3],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":3071,"path":[[117.8,39.0],[122.6,37.5],[122.7,37.4],[125.6,25.5],[125.6,24.5],[124.5,13.7],[124.2,12.7],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"dalian","name":"Dalian","country":"China","hint":"Dalian, Shenyang, Liaoning","lon":121.65,"lat":38.93,"kind":"g","taiwan":false,"s":{"normal":{"nm":2498,"path":[[121.7,38.9],[122.7,37.4],[122.4,30.0],[122.3,29.9],[121.6,28.4],[120.3,26.9],[119.6,25.5],[113.7,18.5],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2625,"path":[[121.7,38.9],[122.7,37.4],[124.0,24.3],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":2922,"path":[[121.7,38.9],[122.7,37.4],[125.6,25.5],[125.6,24.5],[124.5,13.7],[124.2,12.7],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"fuzhou","name":"Fuzhou","country":"China","hint":"Fuzhou, Putian, Quanzhou (north Fujian)","lon":119.55,"lat":25.98,"kind":"g","taiwan":false,"s":{"normal":{"nm":1684,"path":[[119.6,26.1],[119.7,26.0],[119.7,25.8],[119.6,25.5],[113.7,18.5],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2091,"path":[[119.6,26.1],[119.9,26.4],[120.1,26.5],[120.3,26.6],[120.5,26.7],[120.7,26.8],[120.9,26.9],[121.4,27.0],[122.0,27.0],[122.2,26.9],[122.4,26.8],[122.6,26.7],[123.1,26.4],[123.4,26.1],[123.5,25.9],[123.6,25.7],[123.7,25.5],[124.0,24.5],[124.0,24.3],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":null}},{"id":"xiamen","name":"Xiamen","country":"China","hint":"Xiamen, Zhangzhou, Quanzhou (south Fujian)","lon":118.08,"lat":24.45,"kind":"g","taiwan":false,"s":{"normal":{"nm":1538,"path":[[118.1,24.4],[118.1,24.2],[105.4,2.0]]},"s100":{"nm":1538,"path":[[118.1,24.4],[118.1,24.2],[105.4,2.0]]},"s200":null}},{"id":"shenzhen","name":"Shenzhen (Yantian)","country":"China","hint":"Shenzhen, Dongguan, Huizhou","lon":114.28,"lat":22.57,"kind":"g","taiwan":false,"s":{"normal":{"nm":1346,"path":[[114.3,22.5],[114.4,22.4],[108.2,9.6],[105.4,2.0]]},"s100":{"nm":1346,"path":[[114.3,22.5],[114.4,22.4],[108.2,9.6],[105.4,2.0]]},"s200":{"nm":1346,"path":[[114.3,22.5],[114.4,22.4],[108.2,9.6],[105.4,2.0]]}}},{"id":"guangzhou","name":"Guangzhou (Nansha)","country":"China","hint":"Guangzhou, Foshan, Zhongshan, Zhuhai","lon":113.63,"lat":22.7,"kind":"g","taiwan":false,"s":{"normal":{"nm":1337,"path":[[113.6,22.7],[113.6,22.3],[109.1,11.4],[105.4,2.5],[105.4,2.0]]},"s100":{"nm":1337,"path":[[113.6,22.7],[113.6,22.3],[109.1,11.4],[105.4,2.5],[105.4,2.0]]},"s200":{"nm":1337,"path":[[113.6,22.7],[113.6,22.3],[109.1,11.4],[105.4,2.5],[105.4,2.0]]}}},{"id":"hongkong","name":"Hong Kong","country":"China","hint":"Hong Kong and the Pearl River Delta","lon":114.17,"lat":22.3,"kind":"g","taiwan":false,"s":{"normal":{"nm":1327,"path":[[114.2,22.3],[108.6,10.4],[105.4,2.5],[105.4,2.0]]},"s100":{"nm":1327,"path":[[114.2,22.3],[108.6,10.4],[105.4,2.5],[105.4,2.0]]},"s200":{"nm":1327,"path":[[114.2,22.3],[108.6,10.4],[105.4,2.5],[105.4,2.0]]}}},{"id":"kaohsiung","name":"Kaohsiung","country":"Taiwan","hint":"Kaohsiung, Tainan, southern Taiwan","lon":120.28,"lat":22.6,"kind":"g","taiwan":true,"s":{"normal":{"nm":1512,"path":[[120.2,22.6],[105.4,2.0]]},"s100":null,"s200":null}},{"id":"taichung","name":"Taichung","country":"Taiwan","hint":"Taichung, Changhua, central Taiwan","lon":120.51,"lat":24.29,"kind":"g","taiwan":true,"s":{"normal":{"nm":1607,"path":[[120.5,24.3],[110.8,12.7],[105.9,2.9],[105.4,2.0]]},"s100":null,"s200":null}},{"id":"keelung","name":"Keelung (Taipei)","country":"Taiwan","hint":"Taipei, Taoyuan, northern Taiwan","lon":121.74,"lat":25.15,"kind":"g","taiwan":true,"s":{"normal":{"nm":1713,"path":[[121.7,25.2],[121.6,25.3],[121.2,25.2],[112.7,16.5],[105.9,2.9],[105.4,2.0]]},"s100":null,"s200":null}},{"id":"busan","name":"Busan","country":"South Korea","hint":"Busan, Seoul, Incheon area","lon":129.04,"lat":35.1,"kind":"g","taiwan":false,"s":{"normal":{"nm":2390,"path":[[129.0,35.1],[128.8,34.8],[118.7,24.6],[105.4,2.0]]},"s100":{"nm":2431,"path":[[129.0,35.1],[123.6,23.5],[123.2,22.7],[123.1,22.5],[123.0,22.3],[122.9,22.1],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":2686,"path":[[129.0,35.1],[124.5,13.7],[124.2,12.7],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"tokyo","name":"Tokyo-Yokohama","country":"Japan","hint":"Tokyo, Yokohama, Kanto","lon":139.75,"lat":35.45,"kind":"g","taiwan":false,"s":{"normal":{"nm":2789,"path":[[139.8,35.5],[139.8,35.2],[121.0,19.0],[106.0,3.1],[105.4,2.0]]},"s100":{"nm":2789,"path":[[139.8,35.5],[139.8,35.2],[121.0,19.0],[106.0,3.1],[105.4,2.0]]},"s200":{"nm":2935,"path":[[139.8,35.5],[139.8,35.2],[131.0,25.9],[124.1,12.1],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"osaka","name":"Osaka-Kobe","country":"Japan","hint":"Osaka, Kobe, Nagoya area","lon":135.2,"lat":34.65,"kind":"g","taiwan":false,"s":{"normal":{"nm":2583,"path":[[135.2,34.6],[134.7,33.8],[108.0,7.1],[105.9,2.9],[105.4,2.0]]},"s100":{"nm":2581,"path":[[135.2,34.6],[134.7,33.8],[122.9,22.0],[122.7,21.6],[122.6,21.4],[122.5,21.2],[122.4,21.0],[105.4,2.0]]},"s200":{"nm":2761,"path":[[135.2,34.6],[124.1,12.1],[124.1,11.9],[124.0,11.8],[122.7,10.8],[122.5,10.6],[111.8,5.2],[105.4,2.0]]}}},{"id":"haiphong","name":"Haiphong","country":"Vietnam","hint":"Hanoi, Haiphong, northern Vietnam","lon":106.8,"lat":20.85,"kind":"g","taiwan":false,"s":{"normal":{"nm":1206,"path":[[106.8,20.8],[109.5,13.7],[109.5,12.7],[109.1,11.4],[105.4,2.5],[105.4,2.0]]},"s100":{"nm":1206,"path":[[106.8,20.8],[109.5,13.7],[109.5,12.7],[109.1,11.4],[105.4,2.5],[105.4,2.0]]},"s200":{"nm":1206,"path":[[106.8,20.8],[109.5,13.7],[109.5,12.7],[109.1,11.4],[105.4,2.5],[105.4,2.0]]}}},{"id":"hcm","name":"Ho Chi Minh City (Cai Mep)","country":"Vietnam","hint":"Ho Chi Minh City, Binh Duong, Dong Nai","lon":107.03,"lat":10.52,"kind":"g","taiwan":false,"s":{"normal":{"nm":521,"path":[[107.0,10.5],[105.4,2.0]]},"s100":{"nm":521,"path":[[107.0,10.5],[105.4,2.0]]},"s200":{"nm":521,"path":[[107.0,10.5],[105.4,2.0]]}}},{"id":"laemchabang","name":"Laem Chabang","country":"Thailand","hint":"Bangkok, Chonburi, Rayong","lon":100.88,"lat":13.08,"kind":"g","taiwan":false,"s":{"normal":{"nm":724,"path":[[100.9,13.1],[100.8,12.8],[100.9,12.5],[105.4,2.0]]},"s100":{"nm":724,"path":[[100.9,13.1],[100.8,12.8],[100.9,12.5],[105.4,2.0]]},"s200":{"nm":724,"path":[[100.9,13.1],[100.8,12.8],[100.9,12.5],[105.4,2.0]]}}},{"id":"singapore","name":"Singapore","country":"Singapore","hint":"Singapore","lon":103.8,"lat":1.27,"kind":"d","taiwan":false,"s":{}},{"id":"klang","name":"Port Klang","country":"Malaysia","hint":"Kuala Lumpur, Selangor, Penang area","lon":101.35,"lat":3.0,"kind":"d","taiwan":false,"s":{}},{"id":"nhava","name":"Nhava Sheva (Mumbai)","country":"India","hint":"Mumbai, Pune, Gujarat","lon":72.95,"lat":18.95,"kind":"d","taiwan":false,"s":{}}],"dests":[{"id":"lehavre","name":"Le Havre","country":"France","hubNm":8257},{"id":"fos","name":"Marseille-Fos","country":"France","hubNm":6700},{"id":"antwerp","name":"Antwerp","country":"Belgium","hubNm":8436},{"id":"rotterdam","name":"Rotterdam","country":"Netherlands","hubNm":8439}],"direct":{"singapore":{"lehavre":8183,"fos":6625,"antwerp":8362,"rotterdam":8365},"klang":{"lehavre":7998,"fos":6440,"antwerp":8177,"rotterdam":8180},"nhava":{"lehavre":6180,"fos":4622,"antwerp":6359,"rotterdam":6362}},"zones":{"s100":[[118.25,23.23],[118.36,24.06],[118.48,24.37],[119.03,25.29],[119.46,25.88],[119.89,26.32],[120.71,26.77],[121.4,26.94],[121.83,26.93],[122.2,26.85],[122.54,26.7],[123.01,26.39],[123.3,26.13],[123.57,25.73],[123.74,25.19],[123.75,24.84],[123.61,24.18],[123.37,23.55],[123.15,22.71],[122.97,22.29],[122.68,21.86],[122.58,21.42],[122.43,21.11],[122.1,20.72],[121.65,20.43],[121.13,20.28],[120.59,20.27],[119.98,20.44],[119.42,20.81],[118.76,21.68],[118.54,22.1],[118.28,22.87],[118.25,23.23]],"s200":[[116.43,22.95],[116.59,24.47],[116.83,25.08],[117.44,26.1],[118.25,27.18],[118.74,27.62],[119.07,27.84],[119.97,28.3],[120.65,28.51],[121.29,28.6],[122.06,28.58],[122.8,28.42],[123.49,28.12],[124.17,27.68],[124.7,27.2],[125.24,26.41],[125.46,25.82],[125.55,25.4],[125.57,24.71],[125.39,23.83],[124.91,22.25],[124.74,21.82],[124.41,21.24],[124.19,20.59],[123.83,20.01],[123.36,19.51],[122.78,19.1],[121.78,18.7],[120.7,18.59],[119.98,18.69],[119.53,18.81],[118.91,19.07],[118.1,19.66],[117.2,20.81],[116.88,21.39],[116.66,21.94],[116.49,22.53],[116.43,22.95]]},"land":[[[140.46,49.91],[140.52,49.6],[140.32,49.12],[140.38,48.96],[140.11,48.42],[139.37,47.89],[139.0,47.38],[138.59,47.06],[138.34,46.54],[137.69,45.82],[136.8,45.17],[136.14,44.49],[135.87,44.37],[135.13,43.53],[134.01,42.95],[133.16,42.7],[132.71,42.88],[132.3,42.88],[132.31,43.31],[131.95,43.1],[131.87,43.1],[132.01,43.28],[131.8,43.25],[131.16,42.63],[130.71,42.66],[130.83,42.52],[130.73,42.33],[130.24,42.18],[129.76,41.71],[129.71,40.86],[129.34,40.73],[128.51,40.13],[127.57,39.78],[127.4,39.21],[127.79,39.08],[128.33,38.68],[129.42,37.06],[129.41,36.05],[129.57,36.05],[129.56,35.95],[129.21,35.18],[128.51,35.1],[128.44,34.87],[128.04,35.02],[127.71,34.96],[127.64,34.89],[127.72,34.72],[127.4,34.82],[127.48,34.63],[127.32,34.46],[127.17,34.55],[127.25,34.76],[126.9,34.44],[126.76,34.51],[126.53,34.31],[126.27,34.67],[126.53,34.7],[126.47,34.76],[126.59,34.82],[126.42,34.82],[126.29,35.15],[126.62,35.57],[126.49,35.65],[126.75,35.87],[126.54,36.17],[126.49,36.69],[126.18,36.69],[126.16,36.77],[126.49,37.01],[126.78,36.95],[126.87,36.82],[126.98,36.94],[126.74,37.19],[126.79,37.3],[126.56,37.72],[126.63,37.78],[126.37,37.88],[126.12,37.74],[125.77,37.99],[125.36,37.72],[125.31,37.84],[124.99,37.93],[125.25,38.06],[124.69,38.13],[124.88,38.23],[125.07,38.56],[125.55,38.69],[125.17,38.81],[125.41,39.29],[125.36,39.53],[124.78,39.76],[124.64,39.61],[124.35,40.01],[124.11,39.84],[123.65,39.88],[122.84,39.6],[122.33,39.37],[121.98,39.05],[121.68,39.0],[121.65,38.86],[121.16,38.73],[121.11,38.92],[121.68,39.11],[121.63,39.22],[121.82,39.39],[121.28,39.39],[121.27,39.55],[121.52,39.64],[121.52,39.85],[121.8,39.95],[122.26,40.5],[121.83,40.97],[121.73,40.85],[121.18,40.9],[120.48,40.23],[119.39,39.75],[118.98,39.18],[118.3,39.07],[118.04,39.23],[117.78,39.13],[117.55,38.69],[117.65,38.42],[118.01,38.18],[118.94,38.04],[119.09,37.7],[118.99,37.64],[118.95,37.33],[119.11,37.2],[119.76,37.15],[119.88,37.35],[120.31,37.62],[120.26,37.68],[120.75,37.83],[121.64,37.46],[121.96,37.44],[122.06,37.53],[122.67,37.4],[122.45,37.07],[122.52,36.95],[122.34,36.83],[121.93,36.96],[121.05,36.61],[120.81,36.63],[120.89,36.44],[120.71,36.41],[120.64,36.13],[120.39,36.05],[120.33,36.23],[120.18,36.2],[120.1,36.12],[120.29,35.98],[119.43,35.3],[119.17,34.85],[119.2,34.75],[120.27,34.27],[120.87,33.02],[120.86,32.66],[121.34,32.43],[121.45,32.15],[121.83,31.9],[121.87,31.7],[120.97,31.87],[120.52,32.11],[120.03,31.94],[120.71,31.98],[120.79,31.82],[121.66,31.32],[121.83,31.06],[121.88,30.92],[121.42,30.79],[121.0,30.56],[120.9,30.39],[120.45,30.39],[120.2,30.24],[120.5,30.3],[120.63,30.13],[121.26,30.3],[121.68,29.98],[122.08,29.87],[121.51,29.48],[121.89,29.63],[121.97,29.49],[121.92,29.13],[121.72,29.26],[121.45,29.13],[121.67,29.01],[121.54,28.93],[121.63,28.77],[121.47,28.64],[121.61,28.29],[121.27,28.22],[121.15,28.33],[120.96,28.04],[120.75,28.01],[120.83,27.89],[120.59,27.58],[120.61,27.41],[120.28,27.1],[120.04,26.63],[119.88,26.61],[119.83,26.85],[119.71,26.73],[119.59,26.79],[119.88,26.33],[119.46,26.05],[119.14,26.12],[119.33,25.95],[119.62,26.0],[119.54,25.59],[119.62,25.39],[119.18,25.45],[119.29,25.23],[118.98,25.21],[118.91,24.93],[118.64,24.84],[118.72,24.75],[118.66,24.62],[118.09,24.63],[118.01,24.48],[117.84,24.47],[118.03,24.38],[118.06,24.25],[117.63,23.84],[117.47,23.84],[117.37,23.59],[117.33,23.71],[117.08,23.58],[116.91,23.65],[116.86,23.45],[116.63,23.35],[116.7,23.28],[116.54,23.18],[116.47,22.95],[116.25,22.98],[115.85,22.8],[115.64,22.85],[115.5,22.72],[115.2,22.82],[114.85,22.62],[114.65,22.75],[114.55,22.53],[114.27,22.54],[114.34,22.4],[114.27,22.3],[113.9,22.4],[114.01,22.51],[113.62,22.86],[113.62,23.13],[113.52,23.1],[113.33,22.91],[113.55,22.59],[113.55,22.22],[113.15,22.08],[113.09,22.21],[112.95,21.91],[112.81,21.95],[112.59,21.78],[112.36,21.98],[112.39,21.8],[112.3,21.74],[111.94,21.85],[111.6,21.56],[111.02,21.51],[110.57,21.21],[110.41,21.34],[110.16,20.94],[110.36,20.84],[110.31,20.67],[110.51,20.52],[110.35,20.29],[109.94,20.29],[109.89,20.41],[109.97,20.45],[109.66,20.92],[109.78,21.34],[109.93,21.48],[109.52,21.69],[109.54,21.54],[109.08,21.44],[109.1,21.59],[108.77,21.63],[108.59,21.9],[108.48,21.9],[108.5,21.63],[108.32,21.69],[108.25,21.56],[107.81,21.5],[107.41,21.28],[107.35,21.05],[107.16,20.95],[106.68,21.0],[106.75,20.74],[106.55,20.53],[106.52,20.29],[105.98,19.94],[105.62,18.97],[105.89,18.5],[106.5,17.95],[106.48,17.72],[106.35,17.77],[107.83,16.32],[108.03,16.33],[108.82,15.38],[109.3,13.86],[109.27,13.28],[109.45,12.6],[109.33,12.75],[109.22,12.65],[109.31,12.39],[109.21,12.41],[109.26,11.95],[109.2,12.0],[109.2,11.73],[109.04,11.59],[108.99,11.34],[108.1,10.9],[108.0,10.72],[107.26,10.4],[107.01,10.66],[106.95,10.4],[106.73,10.54],[106.61,10.47],[106.74,10.44],[106.76,10.3],[106.47,10.3],[106.79,10.12],[106.6,9.86],[106.14,10.22],[106.51,9.82],[106.57,9.64],[106.48,9.56],[105.83,10.0],[106.16,9.59],[106.17,9.4],[105.5,9.09],[105.12,8.63],[104.77,8.6],[104.9,8.75],[104.82,8.8],[104.85,9.61],[104.9,9.82],[105.09,9.9],[105.03,10.07],[104.66,10.17],[104.26,10.54],[103.87,10.65],[103.59,10.55],[103.54,10.67],[103.72,10.89],[103.53,11.15],[103.36,10.92],[103.15,10.91],[103.12,11.46],[102.6,12.2],[102.54,12.11],[101.72,12.69],[100.9,12.65],[100.96,13.43],[100.6,13.57],[100.02,13.35],[100.09,13.04],[99.96,12.69],[99.99,12.17],[99.16,10.32],[99.25,9.27],[99.83,9.29],[99.99,8.59],[100.13,8.43],[100.16,8.51],[100.28,8.27],[100.54,7.23],[100.38,7.54],[100.28,7.55],[100.32,7.72],[100.16,7.73],[100.16,7.6],[100.42,7.19],[100.59,7.18],[101.02,6.86],[101.5,6.86],[101.8,6.47],[102.34,6.17],[102.53,5.86],[103.2,5.26],[103.45,4.67],[103.36,3.77],[103.44,2.93],[103.81,2.58],[104.28,1.42],[104.18,1.37],[103.98,1.62],[103.99,1.46],[103.48,1.33],[103.36,1.55],[101.52,2.68],[101.3,2.89],[101.3,3.25],[100.72,3.97],[100.8,4.02],[100.62,4.37],[100.34,5.98],[100.12,6.44],[99.7,6.88],[99.72,7.11],[99.55,7.22],[99.6,7.36],[99.36,7.37],[98.7,8.26],[98.58,8.34],[98.36,8.19],[98.24,8.42],[98.37,9.29],[98.7,10.19],[98.56,10.03],[98.47,10.68],[98.68,10.99],[98.74,11.59],[98.88,11.72],[98.64,11.74],[98.7,12.23],[98.6,12.24],[98.68,12.35],[98.57,13.16],[98.2,13.98],[98.15,13.65],[98.11,13.71],[98.1,14.16],[97.91,14.65],[98.02,14.65],[97.81,14.86],[97.71,15.88],[97.58,16.02],[97.72,16.57],[97.38,16.52],[97.2,17.1],[96.85,17.4],[96.91,17.03],[96.77,16.71],[96.43,16.5],[96.19,16.77],[96.32,16.44],[95.76,16.17],[95.39,15.72],[95.3,15.76],[95.35,16.1],[95.18,15.83],[94.94,15.82],[94.89,16.18],[94.66,15.9],[94.7,16.51],[94.44,16.1],[94.23,16.02],[94.27,16.52],[94.59,17.57],[94.17,18.73],[94.25,18.74],[94.07,18.89],[94.05,19.29],[93.93,18.9],[93.71,19.03],[93.49,19.37],[93.83,19.24],[94.0,19.44],[93.61,19.78],[93.71,19.91],[93.25,20.07],[93.13,19.86],[93.0,20.07],[93.1,20.18],[93.02,20.19],[93.07,20.38],[92.88,20.15],[92.79,20.21],[92.85,20.41],[92.71,20.56],[92.72,20.3],[92.05,21.17],[92.0,50.0],[140.55,50.0],[140.46,49.91]],[[98.93,-0.95],[99.27,-1.63],[99.16,-1.78],[98.83,-1.61],[98.6,-1.2],[98.68,-0.97],[98.93,-0.95]],[[98.25,4.42],[98.31,4.09],[99.73,3.18],[100.53,2.19],[100.89,1.95],[100.83,2.24],[101.05,2.26],[101.48,1.69],[101.79,1.62],[102.1,1.36],[102.39,0.84],[103.03,0.58],[103.01,0.42],[102.55,0.22],[103.34,0.51],[103.67,0.29],[103.79,0.05],[103.43,-0.19],[103.51,-0.47],[103.44,-0.58],[103.72,-0.89],[104.38,-1.07],[104.51,-1.82],[104.85,-2.09],[104.65,-2.59],[104.97,-2.37],[105.4,-2.38],[106.04,-3.11],[105.84,-3.61],[105.93,-3.83],[105.83,-4.16],[105.89,-5.01],[105.75,-5.82],[105.35,-5.55],[105.08,-5.75],[104.64,-5.52],[104.68,-5.89],[104.6,-5.91],[103.83,-5.08],[102.54,-4.15],[102.13,-3.6],[101.58,-3.17],[100.89,-2.25],[100.86,-1.94],[100.31,-0.83],[99.67,0.05],[99.16,0.35],[98.6,1.87],[97.7,2.36],[97.59,2.85],[96.97,3.58],[96.44,3.82],[95.58,4.66],[95.21,5.28],[95.23,5.56],[95.63,5.61],[96.13,5.29],[96.49,5.23],[97.5,5.23],[98.25,4.42]],[[97.6,0.83],[97.4,0.95],[97.08,1.43],[97.25,1.42],[97.36,1.54],[97.93,0.97],[97.82,0.56],[97.69,0.6],[97.6,0.83]],[[92.77,12.22],[92.74,12.78],[92.86,13.36],[93.06,13.54],[93.07,13.22],[92.89,12.94],[92.99,12.54],[92.86,12.44],[92.7,11.51],[92.53,11.87],[92.77,12.22]],[[108.29,-6.26],[108.68,-6.79],[110.37,-6.95],[110.52,-6.9],[110.74,-6.47],[110.97,-6.44],[111.18,-6.69],[111.54,-6.65],[112.09,-6.89],[112.54,-6.93],[112.65,-7.22],[112.79,-7.3],[112.79,-7.55],[113.01,-7.66],[113.5,-7.72],[114.07,-7.63],[114.41,-7.79],[114.44,-8.0],[110.28,-8.0],[109.19,-7.7],[108.22,-7.78],[107.29,-7.47],[106.45,-7.37],[106.52,-7.05],[105.24,-6.78],[105.37,-6.66],[105.48,-6.78],[105.66,-6.47],[105.79,-6.46],[105.87,-6.12],[106.07,-5.91],[106.83,-6.1],[107.05,-5.9],[107.56,-6.18],[108.29,-6.26]],[[112.73,-7.07],[112.87,-6.9],[113.07,-6.88],[113.98,-6.87],[114.08,-6.99],[113.47,-7.22],[112.73,-7.07]],[[116.27,-3.25],[116.3,-3.87],[116.09,-4.05],[116.02,-3.61],[116.12,-3.34],[116.27,-3.25]],[[107.61,-3.21],[107.56,-2.92],[107.67,-2.57],[107.84,-2.53],[108.22,-2.7],[108.29,-2.83],[108.17,-3.14],[107.98,-3.22],[107.86,-3.09],[107.61,-3.21]],[[106.62,-2.94],[106.67,-3.07],[106.0,-2.83],[105.79,-2.18],[105.13,-2.04],[105.37,-1.81],[105.41,-1.61],[105.58,-1.53],[105.7,-1.73],[105.72,-1.53],[105.98,-1.54],[106.36,-2.46],[106.82,-2.57],[106.62,-2.94]],[[123.64,0.3],[123.27,0.33],[123.0,0.49],[121.01,0.44],[120.58,0.53],[120.19,0.27],[120.01,-0.2],[120.06,-0.55],[120.24,-0.87],[120.52,-1.04],[120.67,-1.37],[121.04,-1.41],[121.58,-0.83],[121.97,-0.93],[122.28,-0.76],[122.89,-0.75],[122.83,-0.66],[123.17,-0.57],[123.43,-0.78],[123.38,-1.0],[122.9,-0.9],[122.25,-1.55],[121.86,-1.69],[121.65,-1.9],[121.36,-1.88],[122.29,-2.91],[122.4,-3.2],[122.25,-3.62],[122.69,-4.08],[122.85,-4.07],[122.87,-4.39],[122.72,-4.34],[122.12,-4.54],[122.04,-4.83],[121.59,-4.76],[121.49,-4.58],[121.62,-4.09],[120.89,-3.52],[121.05,-3.17],[121.05,-2.75],[120.65,-2.67],[120.25,-3.05],[120.44,-3.71],[120.36,-4.09],[120.42,-4.62],[120.28,-5.15],[120.43,-5.59],[119.95,-5.58],[119.72,-5.69],[119.56,-5.61],[119.36,-5.32],[119.62,-4.03],[119.47,-3.51],[118.92,-3.48],[118.78,-2.72],[119.09,-2.48],[119.32,-1.93],[119.31,-1.41],[119.51,-0.91],[119.71,-0.68],[119.84,-0.86],[119.72,-0.09],[119.84,-0.02],[119.81,0.24],[120.06,0.69],[120.29,0.98],[120.6,0.85],[121.02,1.33],[121.41,1.24],[121.59,1.07],[122.44,1.02],[122.84,0.85],[123.07,0.94],[123.93,0.85],[124.28,1.02],[124.99,1.7],[125.16,1.64],[125.22,1.48],[124.43,0.47],[123.64,0.3]],[[117.29,6.68],[117.61,6.51],[117.69,6.35],[117.62,5.94],[117.5,5.88],[118.0,6.05],[118.12,5.86],[117.94,5.79],[117.97,5.71],[118.35,5.81],[118.59,5.59],[119.26,5.37],[119.13,5.1],[118.67,4.96],[118.26,4.99],[118.18,4.83],[118.56,4.5],[118.55,4.38],[118.01,4.25],[117.7,4.34],[117.5,4.13],[117.78,3.69],[117.06,3.62],[117.34,3.43],[117.35,3.19],[117.61,3.06],[117.57,2.93],[117.7,2.89],[117.64,2.83],[118.06,2.32],[117.79,2.03],[118.99,0.98],[118.53,0.81],[118.19,0.87],[117.91,1.1],[117.96,0.89],[117.74,0.73],[117.52,0.24],[117.46,-0.32],[117.56,-0.77],[116.91,-1.22],[116.74,-1.04],[116.75,-1.33],[116.28,-1.79],[116.42,-1.79],[116.42,-2.05],[116.32,-2.14],[116.53,-2.21],[116.55,-2.41],[116.53,-2.51],[116.32,-2.55],[116.33,-2.9],[116.15,-2.98],[116.26,-3.13],[115.96,-3.59],[114.7,-4.17],[114.53,-3.38],[114.45,-3.48],[114.34,-3.44],[114.34,-3.24],[114.23,-3.36],[114.08,-3.28],[113.71,-3.46],[113.61,-3.2],[113.34,-3.25],[113.04,-2.93],[112.97,-3.19],[112.76,-3.32],[112.6,-3.4],[112.28,-3.32],[111.86,-3.55],[111.82,-3.06],[111.7,-2.89],[110.93,-3.07],[110.83,-3.0],[110.9,-2.91],[110.7,-3.02],[110.57,-2.89],[110.26,-2.97],[110.1,-2.0],[109.96,-1.86],[109.98,-1.28],[109.79,-1.01],[109.26,-0.81],[109.37,-0.64],[109.12,-0.39],[109.26,0.03],[108.95,0.36],[108.96,1.13],[109.13,1.25],[109.01,1.24],[109.05,1.44],[109.38,1.92],[109.63,2.03],[109.86,1.76],[110.35,1.72],[111.22,1.4],[111.06,1.49],[111.04,1.63],[111.27,2.14],[111.21,2.38],[111.44,2.38],[111.51,2.74],[112.99,3.16],[113.92,4.24],[114.01,4.57],[114.43,4.66],[114.99,5.02],[115.03,4.9],[115.43,4.97],[115.58,5.19],[115.42,5.41],[115.6,5.6],[115.74,5.53],[115.88,5.61],[116.75,6.98],[116.85,6.83],[116.79,6.61],[117.13,6.97],[117.25,6.92],[117.29,6.68]],[[118.03,9.27],[119.22,10.48],[119.26,10.85],[119.5,11.35],[119.69,10.5],[119.37,10.33],[119.19,10.06],[118.78,9.92],[118.44,9.26],[117.22,8.37],[117.35,8.71],[117.88,9.24],[118.03,9.27]],[[121.52,13.13],[121.52,12.58],[121.4,12.3],[121.15,12.24],[120.8,12.75],[120.68,13.13],[120.35,13.47],[121.2,13.43],[121.52,13.13]],[[122.3,18.4],[122.15,17.66],[122.52,17.12],[122.14,16.19],[121.6,15.93],[121.61,15.67],[121.4,15.27],[121.69,14.77],[121.63,14.58],[121.91,14.02],[122.21,13.93],[122.29,14.0],[122.2,14.15],[122.63,14.32],[122.94,14.19],[123.1,13.75],[123.3,13.84],[123.32,14.06],[123.86,13.8],[123.55,13.65],[123.82,13.27],[123.79,13.11],[124.14,13.04],[124.06,12.57],[123.88,12.69],[123.95,12.92],[123.31,13.04],[123.16,13.44],[122.59,13.91],[122.47,13.89],[122.67,13.4],[122.6,13.19],[122.38,13.52],[121.78,13.94],[121.5,13.84],[121.34,13.65],[120.93,13.76],[120.84,13.89],[120.64,13.81],[120.62,14.19],[120.92,14.49],[120.94,14.65],[120.59,14.88],[120.59,14.48],[120.44,14.45],[120.25,14.79],[120.08,14.85],[119.77,16.25],[119.83,16.33],[120.16,16.05],[120.37,16.11],[120.36,17.64],[120.6,18.51],[121.1,18.62],[121.85,18.29],[122.04,18.33],[122.15,18.49],[122.3,18.4]],[[110.82,19.56],[110.4,18.7],[109.68,18.25],[109.52,18.22],[108.7,18.54],[108.67,19.3],[109.28,19.76],[109.18,19.77],[109.31,19.9],[110.21,20.06],[110.59,19.98],[110.68,20.14],[110.94,19.95],[111.01,19.66],[110.82,19.56]],[[120.58,22.36],[120.32,22.55],[120.08,23.09],[120.13,23.65],[121.04,25.03],[121.59,25.28],[121.93,24.97],[121.4,23.17],[120.95,22.5],[120.84,21.92],[120.69,22.03],[120.58,22.36]],[[126.11,-7.88],[125.8,-7.98],[125.97,-7.66],[126.22,-7.71],[126.61,-7.57],[126.8,-7.67],[126.47,-7.95],[126.11,-7.88]],[[122.98,-5.19],[123.19,-5.33],[122.97,-5.41],[122.81,-5.67],[122.64,-5.66],[122.59,-5.49],[122.77,-5.21],[122.85,-4.62],[123.08,-4.39],[123.2,-4.82],[123.05,-4.75],[122.98,-5.19]],[[122.37,-4.77],[122.7,-4.62],[122.76,-4.93],[122.57,-5.39],[122.28,-5.32],[122.37,-4.77]],[[127.23,-3.63],[126.69,-3.82],[126.22,-3.61],[126.06,-3.42],[126.05,-3.13],[126.81,-3.07],[127.23,-3.39],[127.23,-3.63]],[[130.86,-3.57],[130.81,-3.86],[129.84,-3.33],[129.51,-3.33],[129.47,-3.45],[128.86,-3.24],[128.52,-3.45],[128.13,-3.16],[127.92,-3.51],[127.88,-3.22],[128.2,-2.87],[128.99,-2.83],[129.12,-2.94],[129.54,-2.79],[129.98,-2.98],[130.38,-2.99],[130.86,-3.57]],[[130.13,-2.06],[129.74,-1.87],[130.35,-1.69],[130.42,-1.97],[130.13,-2.06]],[[124.42,-2.0],[124.33,-1.86],[124.38,-1.69],[124.66,-1.64],[125.15,-1.69],[125.32,-1.81],[124.42,-2.0]],[[127.65,-1.33],[128.15,-1.66],[127.46,-1.7],[127.46,-1.45],[127.65,-1.33]],[[123.27,-1.44],[123.17,-1.62],[123.15,-1.3],[122.89,-1.59],[122.83,-1.28],[123.16,-1.16],[123.24,-1.39],[123.44,-1.24],[123.51,-1.45],[123.27,-1.44]],[[131.01,-0.36],[130.68,-0.08],[130.9,-0.42],[130.24,-0.21],[130.36,-0.07],[130.81,-0.0],[131.32,-0.2],[131.26,-0.37],[131.01,-0.36]],[[128.22,1.4],[128.69,1.57],[128.7,1.11],[128.3,0.88],[128.26,0.73],[128.61,0.55],[128.9,0.22],[127.93,0.44],[127.98,-0.25],[128.43,-0.89],[128.05,-0.71],[127.69,-0.24],[127.71,0.29],[127.54,0.61],[127.61,0.85],[127.43,1.14],[127.63,1.84],[128.04,2.2],[127.89,1.83],[128.01,1.7],[128.01,1.33],[127.63,0.94],[127.88,0.83],[128.16,1.16],[128.22,1.4]],[[128.55,2.1],[128.3,2.04],[128.22,2.3],[128.6,2.6],[128.69,2.47],[128.55,2.1]],[[126.17,8.56],[126.37,8.48],[126.46,8.2],[126.58,7.25],[126.19,6.85],[126.19,6.31],[125.82,7.33],[125.69,7.26],[125.38,6.69],[125.59,6.47],[125.67,5.98],[125.35,5.6],[125.23,6.07],[124.93,5.88],[124.21,6.23],[124.08,6.4],[123.99,6.99],[124.21,7.4],[123.67,7.82],[123.49,7.81],[123.39,7.41],[123.1,7.7],[122.84,7.53],[122.79,7.72],[122.62,7.76],[122.14,6.95],[121.9,7.07],[122.24,7.94],[122.91,8.16],[123.09,8.48],[123.44,8.7],[123.85,8.43],[123.8,8.05],[124.2,8.23],[124.4,8.6],[124.73,8.56],[124.87,8.97],[125.14,8.87],[125.21,9.03],[125.5,9.01],[125.47,9.76],[126.09,9.26],[126.19,9.28],[126.32,8.85],[126.17,8.56]],[[123.82,9.82],[124.17,10.14],[124.58,10.03],[124.58,9.75],[124.36,9.63],[123.94,9.62],[123.82,9.82]],[[122.42,9.9],[122.86,10.09],[122.82,10.5],[122.98,10.89],[123.26,10.99],[123.51,10.92],[123.57,10.78],[123.16,9.86],[123.15,9.61],[123.32,9.32],[123.23,9.12],[122.99,9.06],[122.87,9.32],[122.41,9.69],[122.42,9.9]],[[124.04,11.27],[124.01,10.4],[123.7,10.13],[123.33,9.42],[123.39,9.97],[124.04,11.27]],[[125.27,10.31],[125.14,10.19],[124.99,10.37],[125.03,10.03],[124.78,10.17],[124.79,10.78],[124.66,10.96],[124.44,10.92],[124.33,11.53],[124.65,11.31],[124.93,11.37],[125.05,11.14],[125.01,10.79],[125.27,10.31]],[[123.08,11.2],[122.8,10.99],[122.77,10.82],[121.95,10.44],[122.1,11.64],[121.89,11.79],[121.96,11.9],[122.61,11.56],[122.84,11.6],[122.9,11.44],[123.16,11.54],[123.08,11.2]],[[125.46,11.77],[125.57,11.24],[125.74,11.05],[125.23,11.15],[125.03,11.34],[124.92,11.56],[125.0,11.77],[124.44,12.15],[124.29,12.57],[125.24,12.53],[125.32,12.32],[125.54,12.19],[125.46,11.77]],[[123.47,12.22],[123.16,11.93],[123.23,12.58],[123.91,12.17],[124.04,11.75],[123.47,12.22]],[[131.54,33.27],[131.9,33.25],[131.85,33.12],[132.0,32.88],[131.66,32.47],[131.34,31.4],[131.07,31.44],[131.1,31.26],[130.69,31.01],[130.79,31.27],[130.7,31.58],[130.8,31.67],[130.65,31.72],[130.53,31.46],[130.59,31.18],[130.2,31.29],[130.15,31.41],[130.29,31.45],[130.32,31.6],[130.19,31.77],[130.19,32.09],[130.4,32.22],[130.64,32.62],[130.5,32.66],[130.55,32.83],[130.24,33.18],[130.13,33.1],[130.18,32.85],[130.33,32.85],[130.34,32.7],[130.05,32.77],[129.77,32.57],[129.83,32.73],[129.68,33.06],[129.99,32.85],[129.58,33.24],[129.61,33.34],[129.84,33.32],[129.83,33.44],[130.37,33.63],[130.49,33.84],[130.72,33.93],[130.95,33.87],[131.18,33.6],[131.64,33.64],[131.71,33.5],[131.54,33.27]],[[126.91,33.38],[126.28,33.2],[126.17,33.31],[126.69,33.55],[126.9,33.52],[126.91,33.38]],[[138.77,-7.39],[138.96,-7.59],[138.82,-8.0],[137.8,-8.0],[138.08,-7.57],[138.77,-7.39]],[[131.56,-7.14],[131.74,-7.2],[131.64,-7.27],[131.62,-7.63],[131.32,-8.0],[131.12,-8.0],[131.14,-7.68],[131.56,-7.14]],[[134.19,-6.48],[134.11,-6.19],[134.54,-6.44],[134.36,-6.81],[134.2,-6.91],[134.06,-6.77],[134.11,-6.47],[134.19,-6.48]],[[134.66,-6.34],[134.44,-6.33],[134.15,-6.06],[134.3,-6.01],[134.34,-5.83],[134.2,-5.71],[134.34,-5.71],[134.57,-5.43],[134.75,-5.71],[134.66,-6.34]],[[134.24,-1.47],[134.11,-1.72],[134.19,-2.31],[134.46,-2.83],[134.48,-2.58],[134.63,-2.54],[134.7,-2.93],[134.84,-2.91],[134.89,-3.21],[135.09,-3.35],[135.49,-3.34],[136.24,-2.58],[136.39,-2.27],[137.07,-2.11],[137.17,-2.03],[137.12,-1.84],[137.91,-1.48],[139.79,-2.35],[140.62,-2.45],[140.75,-2.61],[141.18,-2.63],[142.55,-3.2],[143.51,-3.43],[144.07,-3.8],[144.48,-3.83],[145.09,-4.35],[145.34,-4.38],[145.77,-4.82],[145.75,-5.4],[147.03,-5.92],[147.42,-5.97],[147.8,-6.31],[147.81,-6.7],[147.12,-6.72],[146.95,-6.88],[147.26,-7.46],[147.97,-8.0],[145.83,-8.0],[144.98,-7.8],[144.86,-7.63],[144.51,-7.57],[144.14,-7.76],[143.65,-7.46],[143.94,-7.95],[143.84,-7.94],[143.88,-8.0],[140.08,-8.0],[140.12,-7.92],[140.05,-8.0],[138.91,-8.0],[139.09,-7.59],[138.75,-7.25],[139.18,-7.19],[138.84,-7.14],[138.6,-6.94],[138.87,-6.86],[138.44,-6.34],[138.3,-5.95],[138.38,-5.84],[138.2,-5.81],[138.34,-5.68],[138.09,-5.71],[138.06,-5.47],[137.28,-4.95],[136.62,-4.82],[135.98,-4.53],[135.19,-4.45],[134.75,-4.2],[134.71,-3.95],[134.89,-3.94],[134.27,-3.95],[134.15,-3.8],[133.97,-3.82],[133.68,-3.48],[133.84,-3.05],[133.7,-3.09],[133.65,-3.36],[133.52,-3.41],[133.4,-3.9],[133.25,-4.06],[132.97,-4.09],[132.75,-3.7],[132.87,-3.55],[132.75,-3.29],[131.97,-2.79],[132.23,-2.68],[132.72,-2.79],[133.19,-2.44],[133.7,-2.62],[133.75,-2.45],[133.91,-2.39],[133.79,-2.29],[133.92,-2.1],[132.96,-2.27],[132.31,-2.24],[132.02,-1.99],[131.93,-1.56],[131.3,-1.39],[131.0,-1.42],[131.26,-0.86],[132.51,-0.35],[133.47,-0.73],[134.02,-0.77],[134.24,-1.47]],[[152.21,-4.98],[151.98,-5.07],[152.14,-5.36],[152.08,-5.46],[151.87,-5.57],[151.52,-5.55],[151.23,-5.92],[150.43,-6.28],[149.65,-6.29],[149.38,-6.08],[149.1,-6.12],[148.34,-5.67],[148.43,-5.47],[149.36,-5.58],[149.83,-5.52],[149.96,-5.45],[150.09,-5.01],[150.17,-5.07],[150.07,-5.31],[150.18,-5.52],[150.95,-5.42],[151.33,-4.96],[151.67,-4.88],[151.59,-4.2],[151.97,-4.32],[152.12,-4.21],[152.41,-4.34],[152.4,-4.73],[152.21,-4.98]],[[152.67,-4.13],[152.19,-3.51],[151.07,-2.83],[150.75,-2.74],[150.83,-2.57],[152.03,-3.25],[153.02,-4.11],[153.13,-4.35],[152.89,-4.83],[152.68,-4.5],[152.67,-4.13]],[[147.21,-2.18],[146.53,-2.15],[146.66,-1.97],[147.44,-2.01],[147.21,-2.18]],[[136.23,-1.89],[135.47,-1.59],[136.89,-1.8],[136.23,-1.89]],[[136.11,-1.22],[135.84,-1.12],[135.75,-0.82],[135.64,-0.88],[135.38,-0.65],[135.89,-0.73],[136.37,-1.09],[136.11,-1.22]],[[134.38,33.61],[134.18,33.25],[133.96,33.45],[133.63,33.51],[133.29,33.36],[132.98,32.84],[132.8,32.75],[132.64,32.76],[132.71,32.9],[132.49,32.92],[132.51,33.29],[132.41,33.43],[132.03,33.34],[132.64,33.69],[132.94,34.1],[133.13,33.93],[133.47,33.97],[133.63,34.07],[133.6,34.24],[134.07,34.36],[134.64,34.23],[134.74,33.82],[134.38,33.61]],[[141.8,40.29],[141.99,39.79],[141.9,39.11],[141.66,38.98],[141.47,38.4],[141.11,38.34],[140.93,38.05],[141.0,37.11],[140.73,36.73],[140.57,36.23],[140.87,35.72],[140.46,35.51],[140.36,35.18],[139.92,34.9],[139.8,34.96],[139.83,35.3],[140.09,35.54],[139.99,35.67],[139.83,35.66],[139.65,35.41],[139.74,35.25],[139.68,35.15],[139.47,35.3],[139.16,35.21],[139.09,34.84],[138.9,34.63],[138.76,34.7],[138.8,34.97],[138.9,35.02],[138.72,35.12],[138.58,35.09],[138.19,34.6],[137.54,34.66],[137.06,34.58],[137.27,34.77],[136.96,34.84],[136.87,34.73],[136.9,35.03],[136.8,35.05],[136.53,34.68],[136.88,34.43],[136.85,34.32],[136.33,34.18],[135.92,33.56],[135.69,33.49],[135.45,33.55],[135.13,34.01],[135.1,34.29],[135.42,34.62],[135.04,34.63],[134.74,34.77],[134.25,34.71],[133.97,34.53],[133.14,34.3],[132.31,34.32],[132.14,33.84],[131.74,34.05],[130.92,33.98],[130.89,34.26],[131.0,34.39],[131.35,34.41],[132.92,35.51],[133.98,35.51],[135.18,35.75],[135.33,35.53],[135.68,35.5],[135.9,35.61],[136.09,35.77],[136.07,36.12],[136.7,36.74],[136.72,37.2],[136.84,37.38],[137.32,37.52],[137.34,37.44],[136.9,37.12],[137.02,36.84],[137.3,36.75],[137.51,36.95],[138.22,37.17],[138.55,37.39],[138.88,37.84],[139.4,38.14],[139.8,38.88],[140.06,39.62],[140.0,39.86],[139.74,39.92],[139.91,40.02],[140.01,40.26],[139.92,40.6],[140.28,40.85],[140.39,41.23],[140.63,41.2],[140.75,40.83],[140.94,40.94],[141.12,40.88],[141.25,41.21],[140.8,41.14],[140.89,41.48],[141.27,41.35],[141.45,41.4],[141.46,40.61],[141.8,40.29]],[[145.37,44.33],[145.13,43.87],[145.14,43.66],[145.34,43.3],[145.83,43.39],[145.5,43.18],[143.97,42.88],[143.43,42.42],[143.24,42.0],[141.85,42.58],[141.41,42.55],[140.99,42.34],[140.71,42.56],[140.48,42.56],[140.33,42.29],[141.15,41.81],[141.0,41.74],[140.66,41.82],[140.27,41.46],[140.01,41.52],[140.11,41.91],[139.83,42.28],[139.83,42.45],[139.89,42.65],[140.43,42.95],[140.49,43.05],[140.39,43.3],[141.14,43.18],[141.38,43.28],[141.4,43.64],[141.65,44.02],[141.76,44.48],[141.78,44.72],[141.58,45.16],[141.67,45.4],[141.94,45.51],[142.88,44.67],[143.76,44.13],[144.72,43.93],[145.37,44.33]],[[145.59,43.85],[145.55,43.66],[145.46,43.87],[146.11,44.5],[146.57,44.44],[146.11,44.25],[145.59,43.85]],[[146.9,44.4],[147.15,44.77],[147.88,45.23],[147.92,45.38],[148.06,45.26],[148.32,45.28],[148.7,45.52],[148.83,45.49],[148.79,45.32],[147.66,44.98],[146.9,44.4]],[[150.55,46.21],[149.69,45.64],[149.45,45.59],[149.96,46.02],[150.55,46.21]],[[143.98,50.0],[144.34,49.18],[144.69,48.87],[144.71,48.64],[144.62,48.82],[144.05,49.25],[143.24,49.26],[143.03,49.11],[142.57,48.07],[142.58,47.68],[142.94,47.32],[143.22,46.79],[143.48,46.75],[143.58,46.36],[143.43,46.03],[143.28,46.56],[142.64,46.72],[142.4,46.56],[142.08,45.92],[141.96,46.01],[141.83,46.45],[142.04,47.14],[141.97,47.59],[142.18,48.01],[141.86,48.75],[142.14,49.57],[142.15,50.0],[143.98,50.0]],[[156.46,-6.72],[156.48,-6.61],[156.6,-6.64],[157.03,-6.89],[157.19,-7.16],[157.52,-7.37],[157.1,-7.32],[156.46,-6.72]],[[155.21,-6.53],[155.2,-6.31],[154.76,-5.93],[154.73,-5.45],[155.0,-5.54],[155.47,-6.14],[155.82,-6.38],[155.93,-6.78],[155.52,-6.83],[155.21,-6.53]]]}</script>
 <script>
 const $=i=>document.getElementById(i);
 const DEF={o:'shanghai',d:'lehavre',sc:'s100',sp:17,fu:807,ch:58050,ld:5500,gv:50000,hv:90,rate:0};
 const st={...DEF};
-const SCN={s100:{t:'Taiwan Strait closed',s:'Ships keep 100 nm (185 km) from Taiwan'},s200:{t:'Wide exclusion zone',s:'Ships keep 200 nm (370 km) from Taiwan'}};
-const LV=[{t:'Low',s:'Short, drill-like disruption',m:1.25,aw:0.001,cg:0.0002,q:1},{t:'Medium',s:'Like the Red Sea diversion, early 2024',m:2.2,aw:0.005,cg:0.002,q:3},{t:'Large',s:'Like the 2021 shortage, with a war-risk market',m:3.5,aw:0.03,cg:0.01,q:7}];
+const SCN={s100:{k:'S1',t:'Strait closed',s:'Ships keep 100 nm (185 km) from Taiwan',n:'100 NM'},s200:{k:'S2',t:'Wide exclusion',s:'Ships keep 200 nm (370 km) from Taiwan',n:'200 NM'}};
+const LV=[{k:'L1',t:'Low',s:'Short, drill-like disruption',m:1.25,aw:0.001,cg:0.0002,q:1},{k:'L2',t:'Medium',s:'Like the Red Sea diversion, early 2024',m:2.2,aw:0.005,cg:0.002,q:3},{k:'L3',t:'Large',s:'Like the 2021 shortage, with a war-risk market',m:3.5,aw:0.03,cg:0.01,q:7}];
 let D=null;
-const rad=Math.PI/180,my=l=>Math.log(Math.tan(Math.PI/4+l*rad/2)),imy=y=>(2*Math.atan(Math.exp(y))-Math.PI/2)/rad;
+const rad=Math.PI/180,my=l=>Math.log(Math.tan(Math.PI/4+l*rad/2));
 const f0=x=>Math.round(x).toLocaleString('en-US');
-const dur=d=>{const h=Math.round(d*24);return h<24?Math.max(1,h)+' hours':d.toFixed(1)+' days'};
+const hrs=d=>Math.round(d*24);
+const dur=d=>{const h=hrs(d);return h<24?Math.max(1,h)+' hours':d.toFixed(1)+' days'};
+const sh=d=>{const h=hrs(d);return h<24?'+'+Math.max(1,h)+' H':'+'+d.toFixed(1)+' D'};
 const org=()=>D.origins.find(o=>o.id===st.o),dst=()=>D.dests.find(d=>d.id===st.d);
+const stt=r=>r.k==='cut'?{c:'bad',t:'BLOCKED'}:r.k==='same'?{c:'ok',t:'OPEN'}:{c:'warn',t:'DELAYED'};
 function calc(o,sk){
 if(o.kind==='d')return{k:'same'};
 const n=o.s.normal.nm,s=o.s[sk];
@@ -154,88 +217,84 @@ function render(){
 const o=org(),d=dst(),R={s100:calc(o,'s100'),s200:calc(o,'s200')},list=[R.s100,R.s200];
 const cuts=list.filter(r=>r.k==='cut').length,ext=list.filter(r=>r.k==='extra');
 let cls,head,body;
-if(cuts===2){cls='v-bad';head='Exposed: shipping probably not possible';body=o.taiwan?'Taiwan\u2019s ports would lie inside the area ships avoid, so goods from '+o.name+' could not sail in either scenario until the situation changes.':o.name+' lies inside the area ships would avoid in both scenarios, so goods from there probably could not sail.'}
-else if(cuts===1){cls='v-bad';head='Exposed: possible only in the milder case';body='Goods from '+o.name+' could still sail if the strait is closed, with a delay, but probably not under the wide exclusion zone, because the port lies inside it.'}
-else if(ext.length){const ds=ext.map(r=>r.days),lo=Math.min(...ds),hi=Math.max(...ds);cls='v-warn';head='Exposed: longer route, but still possible';body='Ships from '+o.name+' to '+d.name+' would have to change course. On distance alone this adds '+(lo===hi?dur(lo):dur(lo)+' to '+dur(hi))+' to the trip. Freight rates, insurance and port queues would add more: see the table below.'}
-else{cls='v-ok';head='Not exposed on route';body='Ships from '+o.name+' to '+d.name+' do not sail close enough to Taiwan to change course in either scenario. Freight rates could still rise for everyone: see the table below.'}
-$('vd').innerHTML='<div class="verdict '+cls+'"><b>'+head+'</b><span>'+body+'</span></div>';
-$('sc').innerHTML=['s100','s200'].map(k=>{const r=R[k],c=SCN[k];
-const big=r.k==='cut'?'Probably not possible':r.k==='same'?'No change':'+'+dur(r.days);
-const sm=r.k==='cut'?'The port lies inside the zone':r.k==='same'?'Your route is not affected':'+$'+f0(r.c40)+' per 40-foot container (fuel and ship time)';
-return'<button class="scb" data-k="'+k+'" aria-pressed="'+(st.sc===k)+'"><span class="t">'+c.t+'</span><span class="s">'+c.s+'</span><span class="r" style="color:'+(r.k==='cut'?'var(--bad)':r.k==='same'?'var(--ok)':'var(--warn)')+'">'+big+'</span><span class="r2">'+sm+'</span></button>'}).join('');
-document.querySelectorAll('.scb').forEach(b=>b.onclick=()=>{st.sc=b.dataset.k;render()});
-const tn=totalNm(o,d);
+if(cuts===2){cls='bad';head='Exposed · shipping probably not possible';body=o.taiwan?'Taiwan\u2019s ports would lie inside the area ships avoid, so goods from '+o.name+' could not sail in either scenario until the situation changes.':o.name+' lies inside the area ships would avoid in both scenarios, so goods from there probably could not sail.'}
+else if(cuts===1){cls='bad';head='Exposed · possible only in the milder case';body='Goods from '+o.name+' could still sail if the strait is closed, with a delay, but probably not under the wide exclusion zone, because the port lies inside it.'}
+else if(ext.length){const ds=ext.map(r=>r.days),lo=Math.min(...ds),hi=Math.max(...ds);cls='warn';head='Exposed · longer route, still possible';body='Ships from '+o.name+' to '+d.name+' would have to change course. On distance alone this adds '+(lo===hi?dur(lo):dur(lo)+' to '+dur(hi))+'. Freight rates, insurance and port queues would add more: see the market matrix.'}
+else{cls='ok';head='Not exposed on route';body='Ships from '+o.name+' to '+d.name+' do not sail close enough to Taiwan to change course in either scenario. Freight rates could still rise for everyone: see the market matrix.'}
+$('vd').innerHTML='<div class="stat s-'+cls+'"><div class="code">'+head+'</div><p>'+body+'</p></div>';
+$('sc').innerHTML=['s100','s200'].map(k=>{const r=R[k],c=SCN[k],S=stt(r);
+const big=r.k==='cut'?'BLOCKED':r.k==='same'?'NO CHANGE':sh(r.days);
+const sm=r.k==='cut'?'Port lies inside the zone':r.k==='same'?'Route not affected':'+$'+f0(r.c40)+' per 40 ft (fuel, ship time)';
+return'<button class="seg" data-k="'+k+'" aria-pressed="'+(st.sc===k)+'"><span class="lab">'+c.k+' · '+c.t+'</span><span class="sub">'+c.s+'</span><span class="big c-'+S.c+'">'+big+'</span><span class="sub">'+sm+'</span></button>'}).join('');
+document.querySelectorAll('.seg').forEach(b=>b.onclick=()=>{st.sc=b.dataset.k;render()});
+const r=R[st.sc],S=stt(r),tn=totalNm(o,d);
+$('ro').innerHTML='<dt>Lane</dt><dd>'+o.name+' &rarr; '+d.name+'</dd><dt>Normal transit</dt><dd>~'+Math.round(tn/(st.sp*24))+' days</dd><dt>Scenario</dt><dd>'+SCN[st.sc].k+' · '+SCN[st.sc].t+'</dd><dt>Status</dt><dd class="c-'+S.c+'">'+S.t+'</dd><dt>Extra time</dt><dd class="big">'+(r.k==='extra'?sh(r.days):r.k==='same'?'NONE':'N/A')+'</dd><dt>Route cost</dt><dd class="big">'+(r.k==='extra'?'+$'+f0(r.c40):r.k==='same'?'NONE':'N/A')+'</dd>';
 $('st').innerHTML='<b>Normal sea time</b> from '+o.name+' to '+d.name+' is about '+Math.round(tn/(st.sp*24))+' days ('+f0(tn)+' nm at '+st.sp+' knots), by way of Singapore and the Suez Canal. Port time and inland transport come on top.';
-drawMarket(o,d);drawMap(o);
-
+$('rt').placeholder=f0(baseRate())+' (market)';
+drawMarket(o,d);drawMap(o);drawBoard();
 }
 function drawMarket(o,d){
-const M=LV.map(l=>market(o,st.sc,l)),sc=SCN[st.sc].t;
-let h='<h2>If markets react too: '+sc+'</h2>';
-if(!M[0]){$('mk').innerHTML=h+'<p class="note" style="margin-top:0">There is no sea route from '+o.name+' in this scenario, so no cost can be shown. Pick a different loading port to compare.</p>'+mkSettings();bindSettings();return}
+const M=LV.map(l=>market(o,st.sc,l)),sc=SCN[st.sc];
+let h='<div class="ph"><span><span class="n">05</span> &nbsp;Market stress matrix</span><b>'+sc.k+' · '+sc.t+'</b></div><div class="pb" style="padding-bottom:4px">';
+if(!M[0]){$('mk').innerHTML=h+'<p class="note">There is no sea route from '+o.name+' in this scenario, so no cost can be shown. Pick a different origin port to compare.</p></div>';return}
 const row=(lab,k)=>'<tr><td>'+lab+'</td>'+M.map(m=>'<td class="n">'+(m[k]<0.5?'\u2013':'$'+f0(m[k]))+'</td>').join('')+'</tr>';
-h+='<p class="note" style="margin:0 0 8px">Extra cost per 40-foot container, in US dollars, on top of today\u2019s rate of about $'+f0(baseRate())+'. Pick the column that matches how severe you think the crisis would get.</p>';
-h+='<table><thead><tr><th></th>'+LV.map(l=>'<th>'+l.t+'<small>'+l.s+'</small></th>').join('')+'</tr></thead><tbody>';
+h+='<p class="note">Extra cost per 40-foot container, in US dollars, on top of today\u2019s rate of about $'+f0(baseRate())+'. Read the column that matches how severe you think the crisis would get.</p></div>';
+h+='<table><thead><tr><th></th>'+LV.map(l=>'<th><b>'+l.k+' · '+l.t+'</b><small>'+l.s+'</small></th>').join('')+'</tr></thead><tbody>';
 h+=row('Longer route (fuel, ship time)','detour')+row('Higher freight rate','freight')+row('War-risk insurance, ship','ship')+row('War-risk insurance, your goods','cargo')+row('Waiting at ports','queue');
-h+='<tr class="tot"><td>Total extra</td>'+M.map(m=>'<td class="n">+$'+f0(m.total)+'</td>').join('')+'</tr>';
-h+='<tr><td>That is on today\u2019s freight rate</td>'+M.map(m=>'<td class="n">+'+f0(m.pct)+'%</td>').join('')+'</tr>';
-h+='<tr><td>Extra time, route plus waiting</td>'+M.map(m=>'<td class="n">+'+dur(m.days)+'</td>').join('')+'</tr></tbody></table>';
-$('mk').innerHTML=h+mkSettings();bindSettings();
+const mx=Math.max(...M.map(m=>m.total));
+h+='<tr class="tot"><td>Total extra</td>'+M.map(m=>'<td class="n">+$'+f0(m.total)+'<i class="bar2" style="width:'+(m.total/mx*100).toFixed(1)+'%"></i></td>').join('')+'</tr>';
+h+='<tr><td>Versus today\u2019s freight rate</td>'+M.map(m=>'<td class="n">+'+f0(m.pct)+'%</td>').join('')+'</tr>';
+h+='<tr><td>Extra time, route plus waiting</td>'+M.map(m=>'<td class="n">'+sh(m.days)+'</td>').join('')+'</tr></tbody></table>';
+$('mk').innerHTML=h;
 }
-function mkSettings(){return'<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--accent);font-size:14px">Change these assumptions</summary><div class="as"><label>Your current freight rate, $ per 40-foot container<input type="number" id="rt" min="0" step="50" placeholder="'+f0(baseRate())+' (market)"><span class="help">Leave empty to use the Drewry rate for your European port.</span></label><label>Value of goods in the container, $<input type="number" id="gv" min="0" step="1000"><span class="help">Used for war-risk insurance on your goods.</span></label><label>Ship value, $ million<input type="number" id="hv" min="10" max="300" step="5"><span class="help">My assumption for a 6,500 container ship.</span></label></div></details>'}
-function bindSettings(){
-if(st.rate>0)$('rt').value=st.rate;$('gv').value=st.gv;$('hv').value=st.hv;
-$('rt').oninput=e=>{st.rate=+e.target.value>0?+e.target.value:0;renderKeep('rt')};
-$('gv').oninput=e=>{const v=+e.target.value;if(v>=0){st.gv=v;renderKeep('gv')}};
-$('hv').oninput=e=>{const v=+e.target.value;if(v>=10){st.hv=v;renderKeep('hv')}};
-}
-function renderKeep(id){const el=$(id),pos=el.selectionStart,det=el.closest('details');render();const n=$(id);if(n){if(det)n.closest('details').open=true;n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
 function drawMap(o){
-const W=1000,H=620,ratio=W/H;
-let x0=99,x1=148,y0=-1,y1=42;
-const Z=D.zones[st.sc];
+const W=1000,x0=98,x1=147,y0=-1,y1=41,hm=my(y1)-my(y0),H=Math.round(W*hm/((x1-x0)*rad));
+const X=lo=>(lo-x0)/(x1-x0)*W,Y=la=>(my(y1)-my(la))/hm*H,pt=a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1);
+let s='<defs><pattern id="hz" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#ea5a5f" stroke-opacity=".55" stroke-width="1.6"/></pattern></defs>';
+let GL='';for(let lo=100;lo<=145;lo+=5){s+='<line x1="'+X(lo)+'" x2="'+X(lo)+'" y1="0" y2="'+H+'" stroke="#131c25" stroke-width="1"/>';GL+='<text x="'+(X(lo)+4)+'" y="'+(H-6)+'">'+lo+'\u00b0E</text>'}
+for(let la=0;la<=40;la+=5){s+='<line y1="'+Y(la)+'" y2="'+Y(la)+'" x1="0" x2="'+W+'" stroke="#131c25" stroke-width="1"/>';GL+='<text x="'+(W-6)+'" y="'+(Y(la)-4)+'" text-anchor="end">'+la+'\u00b0N</text>'}
+s+='<path fill="var(--land)" stroke="#6f889c" stroke-width="1" d="'+D.land.map(r=>'M'+r.map(pt).join('L')+'Z').join('')+'"/>';
+s+='';const other=st.sc==='s100'?'s200':'s100',Zo=D.zones[other],Z=D.zones[st.sc];
+s+='<path d="M'+Zo.map(pt).join('L')+'Z" fill="none" stroke="#4d5d6c" stroke-dasharray="2 5" stroke-width="1.2"/>';
+s+='<path d="M'+Z.map(pt).join('L')+'Z" fill="url(#hz)" stroke="var(--bad)" stroke-dasharray="7 4" stroke-width="1.5"/>';
+const top=Z.reduce((a,b)=>b[1]>a[1]?b:a);
+s+='<text x="'+X(top[0])+'" y="'+(Y(top[1])-8)+'" text-anchor="middle" style="fill:var(--bad)">EXCLUSION '+SCN[st.sc].n+'</text>';
+s+='<text x="'+X(121.0)+'" y="'+(Y(23.7)+4)+'" text-anchor="middle" style="fill:var(--tx)">TAIWAN</text>';
+s+=GL;const r=calc(o,st.sc),hub=D.hub,pl=p=>'M'+p.map(pt).join('L');
 if(o.kind==='g'){
-const xs=Z.map(p=>p[0]).concat([o.lon]),ys=Z.map(p=>p[1]).concat([o.lat]);
-x0=Math.min(...xs)-4;x1=Math.max(...xs)+4;y0=Math.min(...ys)-3;y1=Math.max(...ys)+3;
+const base=o.s.normal.path;
+if(r.k==='extra')s+='<path d="'+pl(base)+'" fill="none" stroke="#6b7c8c" stroke-width="1.6" stroke-dasharray="5 4"/><path d="'+pl(o.s[st.sc].path)+'" fill="none" stroke="var(--warn)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+else s+='<path d="'+pl(base)+'" fill="none" stroke="'+(r.k==='cut'?'#6b7c8c':'var(--ok)')+'" stroke-width="'+(r.k==='cut'?1.6:3)+'" '+(r.k==='cut'?'stroke-dasharray="5 4"':'')+' stroke-linejoin="round" stroke-linecap="round"/>';
 }
-let wr=(x1-x0)*rad,hm=my(y1)-my(y0);
-if(wr/hm<ratio){const nw=hm*ratio/rad,c=(x0+x1)/2;x0=c-nw/2;x1=c+nw/2}
-else{const nh=wr/ratio,c=(my(y0)+my(y1))/2;y0=imy(c-nh/2);y1=imy(c+nh/2)}
-const X=lo=>(lo-x0)/(x1-x0)*W,Y=la=>(my(y1)-my(la))/(my(y1)-my(y0))*H,pt=a=>X(a[0]).toFixed(1)+','+Y(a[1]).toFixed(1);
-let s='<path fill="var(--land)" stroke="var(--line)" stroke-width=".8" d="'+D.land.map(r=>'M'+r.map(pt).join('L')+'Z').join('')+'"/>';
-s+='<path d="M'+Z.map(pt).join('L')+'Z" fill="var(--bad)" fill-opacity=".14" stroke="var(--bad)" stroke-dasharray="7 5" stroke-width="1.6"/>';
-s+='<text x="'+X(121.6)+'" y="'+(Y(23.7)+4)+'" text-anchor="middle" style="font-weight:600">Taiwan</text>';
-const r=calc(o,st.sc),hub=D.hub;
-if(o.kind==='d'){s+='<circle cx="'+X(o.lon)+'" cy="'+Y(o.lat)+'" r="6" fill="var(--ink)"/><text x="'+(X(o.lon)+10)+'" y="'+(Y(o.lat)+4)+'">'+o.name+'</text>'}
-else{
-const base=o.s.normal.path,pl=p=>'M'+p.map(pt).join('L');
-if(r.k==='extra')s+='<path d="'+pl(base)+'" fill="none" stroke="var(--mut)" stroke-width="2.5" stroke-dasharray="6 5"/><path d="'+pl(o.s[st.sc].path)+'" fill="none" stroke="var(--warn)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
-else s+='<path d="'+pl(base)+'" fill="none" stroke="'+(r.k==='cut'?'var(--mut)':'var(--ok)')+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" '+(r.k==='cut'?'stroke-dasharray="6 5"':'')+'/>';
-s+='<circle cx="'+X(o.lon)+'" cy="'+Y(o.lat)+'" r="7" fill="'+(r.k==='cut'?'var(--bad)':'var(--ink)')+'" stroke="var(--card)" stroke-width="2"/>';
-const left=o.lon>(x0+x1)/2;s+='<text x="'+(X(o.lon)+(left?-12:12))+'" y="'+(Y(o.lat)+5)+'" text-anchor="'+(left?'end':'start')+'" style="font-size:15px;font-weight:600">'+o.name+'</text>';
-if(hub[0]>x0&&hub[0]<x1&&hub[1]>y0&&hub[1]<y1)s+='<circle cx="'+X(hub[0])+'" cy="'+Y(hub[1])+'" r="4" fill="var(--ink)"/><text x="'+(X(hub[0])+10)+'" y="'+(Y(hub[1])-8)+'">To Europe via Singapore</text>'}
+s+='<g><rect x="'+(X(hub[0])-4)+'" y="'+(Y(hub[1])-4)+'" width="8" height="8" fill="none" stroke="var(--cy)" stroke-width="1.5"/><text x="'+(X(hub[0])+10)+'" y="'+(Y(hub[1])-8)+'" style="fill:var(--cy)">HUB · TO EUROPE VIA SUEZ</text></g>';
+D.origins.forEach(p=>{
+if(p.lon<x0||p.lon>x1||p.lat<y0||p.lat>y1)return;
+const S=stt(calc(p,st.sc)),on=p.id===st.o,cx=X(p.lon),cy=Y(p.lat),col='var(--'+S.c+')';
+s+='<g class="pt" data-id="'+p.id+'" tabindex="0" role="button" aria-label="'+p.name+': '+S.t+'"><title>'+p.name+' \u00b7 '+S.t+'</title><circle class="hit" cx="'+cx+'" cy="'+cy+'" r="11" fill="transparent"/>'+(on?'<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="none" stroke="var(--tx)" stroke-width="1.5"/>':'')+'<circle cx="'+cx+'" cy="'+cy+'" r="'+(on?5:3.6)+'" fill="'+col+'" stroke="var(--bg)" stroke-width="1"/></g>';
+});
+if(o.lon>=x0&&o.lon<=x1){const left=o.lon>(x0+x1)/2-4;s+='<text x="'+(X(o.lon)+(left?-14:14))+'" y="'+(Y(o.lat)+4)+'" text-anchor="'+(left?'end':'start')+'" style="fill:var(--tx);font-size:17px;font-weight:600">'+o.name.toUpperCase()+'</text>'}
 const m=$('m');m.setAttribute('viewBox','0 0 '+W+' '+H);m.innerHTML=s;
-$('mt').textContent='Route on the map: '+SCN[st.sc].t;
-$('lg').innerHTML='<span><i style="background:var(--warn)"></i>route ships would take</span><span><i style="background:var(--mut)"></i>dashed: normal route</span><span><i style="background:var(--ok)"></i>unchanged route</span><span><i style="background:var(--bad);opacity:.5"></i>area ships avoid</span><span>The route continues to Europe via Singapore and Suez.</span>';
+m.querySelectorAll('.pt').forEach(g=>{const go=()=>{st.o=g.dataset.id;$('o').value=st.o;render()};g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+$('mt').textContent=SCN[st.sc].k+' · '+SCN[st.sc].t;
+$('lg').innerHTML='<span><i style="border-color:var(--warn)"></i>Diverted route</span><span><i style="border-color:var(--ok)"></i>Unchanged route</span><span><i style="border-color:#6b7c8c;border-top-style:dashed"></i>Normal route</span><span><i style="border-color:var(--bad);border-top-style:dashed"></i>Area ships avoid</span><span>Click a port to select it</span>';
+}
+function drawBoard(){
+$('bt').textContent=SCN[st.sc].k+' · '+SCN[st.sc].t;
+$('bd').innerHTML=D.origins.map(p=>{const r=calc(p,st.sc),S=stt(r),v=r.k==='cut'?'BLOCKED':r.k==='same'?'OPEN':sh(r.days);
+return'<button class="cell'+(p.id===st.o?' on':'')+'" data-id="'+p.id+'"><i class="dot b-'+S.c+'"></i><span class="nm">'+p.name+'</span><span class="vl c-'+S.c+'">'+v+'</span></button>'}).join('');
+document.querySelectorAll('.cell').forEach(b=>b.onclick=()=>{st.o=b.dataset.id;$('o').value=st.o;render();window.scrollTo({top:0,behavior:'smooth'})});
 }
 function build(){
 const groups={};D.origins.forEach(o=>{(groups[o.country]=groups[o.country]||[]).push(o)});
 $('o').innerHTML=Object.keys(groups).map(c=>'<optgroup label="'+c+'">'+groups[c].map(o=>'<option value="'+o.id+'">'+o.name+' ('+o.hint+')</option>').join('')+'</optgroup>').join('');
 $('d').innerHTML=D.dests.map(d=>'<option value="'+d.id+'">'+d.name+', '+d.country+'</option>').join('');
-$('o').value=st.o;$('d').value=st.d;['sp','fu','ch','ld'].forEach(k=>$(k).value=st[k]);
+$('o').value=st.o;$('d').value=st.d;
 $('o').onchange=e=>{st.o=e.target.value;render()};$('d').onchange=e=>{st.d=e.target.value;render()};
-[['sp',10,22],['fu',300,1500],['ch',10000,150000],['ld',500,24000]].forEach(([k,a,b])=>$(k).oninput=e=>{const v=+e.target.value;if(v>=a&&v<=b){st[k]=v;render()}});
+[['sp',10,22],['fu',300,1500],['ch',10000,150000],['ld',500,24000],['gv',0,1e9],['hv',10,300]].forEach(([k,a,b])=>{$(k).value=st[k];$(k).oninput=e=>{const v=+e.target.value;if(e.target.value!==''&&v>=a&&v<=b){st[k]=v;render()}}});
+$('rt').oninput=e=>{const v=+e.target.value;st.rate=v>0?v:0;render()};
 }
-function clean(saved){
-const s={...DEF};
-if(saved&&typeof saved==='object'){for(const k of Object.keys(DEF)){if(typeof DEF[k]==='number'){const v=Number(saved[k]);if(isFinite(v)&&saved[k]!==null&&saved[k]!=='')s[k]=v}else if(typeof saved[k]==='string')s[k]=saved[k]}}
-if(!SCN[s.sc])s.sc='s100';
-if(!D.origins.find(o=>o.id===s.o))s.o=DEF.o;
-if(!D.dests.find(d=>d.id===s.d))s.d=DEF.d;
-return s;
-}
-function start(saved){Promise.resolve(JSON.parse($('dj').textContent)).then(d=>{D=d;Object.assign(st,clean(saved));build();render()}).catch(()=>{$('vd').textContent='The route data failed to load. Reload the page.'})}
-start({});
+function start(){D=JSON.parse($('dj').textContent);build();render()}
+start();
 </script>
 </body>
 </html>
